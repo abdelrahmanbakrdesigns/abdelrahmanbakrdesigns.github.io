@@ -133,6 +133,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
 .facts div{background:var(--card);padding:16px}.facts span{display:block;font-size:13px;color:var(--mut)}.facts b{font:500 17px var(--hd)}
 .gal{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:minmax(0,auto);gap:4px}.gal .fig:first-child{grid-row:span 2}.gal .fig svg{height:100%}
+.pc .project-photo{aspect-ratio:16/10}.pc .project-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.pc:hover .project-photo img{transform:scale(1.04)}
+.project-gallery{display:grid;gap:16px;align-items:start}.project-gallery img,.project-cover img{width:100%;height:auto}.project-cover .portrait{max-width:min(100%,540px);margin-inline:auto}
+.project-video{max-width:900px;margin:0 auto}.project-video.portrait{max-width:380px}.project-video video{display:block;width:100%;height:auto;max-height:70vh;background:#000;object-fit:contain}
+@media(min-width:620px){.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.project-gallery .project-photo:not(.portrait){grid-column:span 2}}@media(min-width:960px){.project-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.gal{grid-template-columns:1fr}.gal .fig:first-child{grid-row:auto}}
 .prog{height:10px;background:var(--line);margin:8px 0}.prog i{display:block;height:100%;background:var(--y);box-shadow:inset 0 0 0 1px #000}
 .tl{list-style:none;padding:0;margin:0}.tl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.tl li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid var(--ink)}.tl li.d::before{background:var(--ink)}.tl li.c::before{background:var(--y);border-color:#000}
@@ -199,14 +203,598 @@ const SVC=[
  ['units',['تشطيب الشقق والفيلات والتاون هاوس','Apartments, villas & townhouses'],['خبرة في الوحدات السكنية بكل أنواعها ومساحاتها.','Experience across residential units of every type and size.'],'bedroom',0],
  ['turnkey',['التشطيب والفرش المتكامل','Turnkey finishing & furnishing'],['بالتنسيق مع عبد الرحمن بكر فيرنيتشر: تستلم وحدتك جاهزة للسكن.','With Abdelrahman Bakr Furniture: move into a ready-to-live home.'],'living',2],
  ['kitchens',['المطابخ والأعمال الخشبية','Kitchens & joinery'],['مطابخ ودريسنج ووحدات تلفزيون تصنيع مصنعنا بمقاسات موقعك.','Kitchens, dressing rooms and TV units made in our factory to your site measurements.'],'kitchen',3]];
-const PRJ=[
+// Real entries use bilingual pairs [Arabic, English], optional verified facts,
+// and ordered media [{src,alt:[ar,en],width,height}]. The first image is the cover.
+// Optional video: {src,poster,width,height,captions:[{src,lang,label}]}.
+// Replace a matching example in place to keep its existing route; omit unknown facts.
+const VERIFIED_PROJECTS = [
+  {
+    "id": "badya",
+    "n": [
+      "شقة باديا",
+      "Badya Apartment"
+    ],
+    "loc": [
+      "باديا",
+      "Badya"
+    ],
+    "t": "apt",
+    "desc": [
+      "في شقة باديا، الإضاءة المخفية بتبرز تفاصيل الأسقف والحوائط. في الصور والفيديو هتشوف الشقة بعد التشطيب والفرش، من الريسبشن والسفرة لغرف النوم والمطبخ والحمامات.",
+      "In this Badya apartment, concealed lighting brings out the ceiling and wall details. The photos and video show the furnished apartment after finishing, from the living and dining areas to the bedrooms, kitchen and bathrooms."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/badya/bedroom.webp",
+        "alt": [
+          "غرفة النوم الرئيسية بإضاءة مخفية وألوان هادية",
+          "Main bedroom with concealed lighting and soft colours"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/badya/dining.webp",
+        "alt": [
+          "السفرة وإضاءة السقف المثلث",
+          "Dining area with triangular ceiling lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/living.webp",
+        "alt": [
+          "الريسبشن بإضاءة دائرية في السقف",
+          "Living area with circular ceiling lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/kitchen.webp",
+        "alt": [
+          "المطبخ بوحدات خضرا وإضاءة تحت الوحدات",
+          "Kitchen with green cabinetry and under-cabinet lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/entrance.webp",
+        "alt": [
+          "ركن عند المدخل بمراية مقوّسة وإضاءة دافئة",
+          "Entrance detail with an arched mirror and warm lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/dressing.webp",
+        "alt": [
+          "غرفة الملابس بأبواب زجاجية وإضاءة داخلية",
+          "Dressing room with glass doors and cabinet lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/twin-bedroom.webp",
+        "alt": [
+          "غرفة بسريرين وخلفية مضيئة",
+          "Twin bedroom with illuminated wall detail"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/vanity.webp",
+        "alt": [
+          "حوض الحمام ومراية بإضاءة مخفية",
+          "Bathroom vanity and mirror with concealed lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/badya/bathroom.webp",
+        "alt": [
+          "الحمام بتفاصيل داكنة ورفوف مضيئة",
+          "Bathroom with dark accents and illuminated shelving"
+        ],
+        "width": 1013,
+        "height": 1800
+      }
+    ],
+    "video": {
+      "src": "assets/projects/badya/video.mp4",
+      "width": 640,
+      "height": 1138,
+      "poster": "assets/projects/badya/living.webp"
+    }
+  },
+  {
+    "id": "alexandria",
+    "n": [
+      "مشروع الإسكندرية",
+      "Alexandria Project"
+    ],
+    "desc": [
+      "الريسبشن في مشروع الإسكندرية فيه قعدة مفتوحة بخطوط منحنية وألوان هادية. الصور والفيديو بيعرضوا تفاصيل الإضاءة، ووحدة التلفزيون، والركن الخشبي.",
+      "This Alexandria project has an open living area with curved seating and muted colours. The photos and video show details of the lighting, TV unit and wood cabinetry."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/alexandria/living.webp",
+        "alt": [
+          "الريسبشن وقعدة مفتوحة بخطوط منحنية",
+          "Living area with curved seating"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/alexandria/living-wide.webp",
+        "alt": [
+          "الريسبشن مع وحدات الإضاءة الخطية",
+          "Wide view of the living area and its linear lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/seating.webp",
+        "alt": [
+          "كنبة منحنية وطاولة خشبية",
+          "Curved sofa and wooden coffee table"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/lighting.webp",
+        "alt": [
+          "تفاصيل إضاءة الحائط فوق القعدة",
+          "Wall lighting above the seating area"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/tv-wall.webp",
+        "alt": [
+          "وحدة التلفزيون بحائط وكسوة خشب",
+          "TV unit and wood wall finish"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/cabinetry.webp",
+        "alt": [
+          "وحدة خشبية بأرفف مفتوحة",
+          "Wood cabinet with open shelves"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/living-detail.webp",
+        "alt": [
+          "ركن في الريسبشن مع ستاير داكنة",
+          "Living area detail with dark curtains"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/alexandria/bedroom.webp",
+        "alt": [
+          "غرفة بإضاءة هادية وخلفية منقوشة",
+          "Room with soft lighting and a patterned wall"
+        ],
+        "width": 1013,
+        "height": 1800
+      }
+    ],
+    "loc": [
+      "الإسكندرية",
+      "Alexandria"
+    ],
+    "video": {
+      "src": "assets/projects/alexandria/video.mp4",
+      "width": 480,
+      "height": 854,
+      "poster": "assets/projects/alexandria/living-wide.webp"
+    }
+  },
+  {
+    "id": "company",
+    "n": [
+      "مقر الشركة",
+      "Company office"
+    ],
+    "desc": [
+      "المقر فيه مساحات شغل مفتوحة وركن استقبال، وغرف اجتماعات بتجمع بين تشطيبات الخشب، والإضاءة الخطية، والألوان الدافية.",
+      "The office combines an open workspace and reception with meeting rooms that use wood finishes, linear lighting and warm colours."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/company/reception.webp",
+        "alt": [
+          "منطقة الاستقبال بألوان أصفر وأبيض",
+          "Reception with yellow and white seating"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/workspace.webp",
+        "alt": [
+          "مساحة العمل المفتوحة والإضاءة الخطية",
+          "Open workspace with linear lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/brand-wall.webp",
+        "alt": [
+          "حائط عليه شعار الشركة بجوار منطقة الجلوس",
+          "Company logo wall near the seating area"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/lounge.webp",
+        "alt": [
+          "ركن جلوس بألوان هادية وإضاءة محيطية",
+          "Lounge with soft colours and ambient lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/meeting-lounge.webp",
+        "alt": [
+          "غرفة جلوس واجتماعات بإضاءة سقف معلّقة",
+          "Meeting lounge with pendant lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/meeting-table.webp",
+        "alt": [
+          "طاولة الاجتماعات بجانب حائط داكن",
+          "Meeting table next to a dark wall"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/seating-detail.webp",
+        "alt": [
+          "تفاصيل ركن الجلوس والحوائط الخشبية",
+          "Seating and wood wall detail"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/company/quiet-corner.webp",
+        "alt": [
+          "ركن جلوس بجانب لوحة ونبات",
+          "Small seating area beside artwork and a plant"
+        ],
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "t": "office",
+    "video": {
+      "src": "assets/projects/company/video.mp4",
+      "width": 540,
+      "height": 960,
+      "poster": "assets/projects/company/reception.webp"
+    }
+  },
+  {
+    "id": "october",
+    "n": [
+      "مشروع أكتوبر",
+      "October Project"
+    ],
+    "desc": [
+      "الإضاءة الدافية والألوان الهادية واضحة في الريسبشن وغرف النوم. الصور بتعرض المكان بعد التشطيب والفرش، مع تفاصيل الدريسنج والمطبخ والحمام.",
+      "Warm lighting and soft colours run through the living area and bedrooms. The gallery shows the furnished interior and details of the dressing area, kitchen and bathroom."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/october/living.webp",
+        "alt": [
+          "الريسبشن بأثاث فاتح ونجفة دافية",
+          "Living area with light furniture and a warm chandelier"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/bedroom.webp",
+        "alt": [
+          "غرفة نوم بإضاءة دائرية وحائط خلفية مضيء",
+          "Bedroom with a ring light and illuminated headboard wall"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/wardrobe.webp",
+        "alt": [
+          "دريسنج بأبواب زجاجية وإضاءة داخلية",
+          "Dressing area with lit glass-fronted wardrobes"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/twin-bedroom.webp",
+        "alt": [
+          "غرفة نوم بسريرين وستاير فاتحة",
+          "Twin bedroom with light curtains"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/kitchen-detail.webp",
+        "alt": [
+          "وحدات المطبخ باللونين الأبيض والأسود",
+          "Black and white cabinetry"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/bathroom.webp",
+        "alt": [
+          "تفاصيل الحمام بألوان فاتحة",
+          "Light-toned bathroom details"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/october/dining.webp",
+        "alt": [
+          "السفرة وإضاءة السقف",
+          "Dining area and ceiling light"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/october/kitchen.webp",
+        "alt": [
+          "مدخل المطبخ وإضاءة خطية في السقف",
+          "Kitchen entrance with linear ceiling lights"
+        ],
+        "width": 1013,
+        "height": 1800
+      }
+    ],
+    "loc": [
+      "أكتوبر",
+      "October"
+    ],
+    "video": {
+      "src": "assets/projects/october/video.mp4",
+      "width": 540,
+      "height": 960,
+      "poster": "assets/projects/october/dining.webp"
+    }
+  },
+  {
+    "id": "kafr-el-sheikh",
+    "n": [
+      "مشروع كفر الشيخ",
+      "Kafr El Sheikh Project"
+    ],
+    "desc": [
+      "التشطيبات في مشروع كفر الشيخ بتجمع بين أرضيات فاتحة بتعريق واضح، وكسوة خشب، وإضاءة خطية بتبرز تفاصيل السقف والحوائط. الصور والفيديو بيعرضوا المكان بعد التشطيب.",
+      "This Kafr El Sheikh interior uses light veined floors, wood cladding and linear lighting that picks out wall and ceiling details. The photos and video show the finished space."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/kafr-el-sheikh/living.webp",
+        "alt": [
+          "مساحة داخلية بأرضية فاتحة وكسوة خشب",
+          "Interior with a light floor and wood cladding"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/hall.webp",
+        "alt": [
+          "ممر بإضاءة سقف دائرية",
+          "Hallway with ring-shaped ceiling lights"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/wood-detail.webp",
+        "alt": [
+          "تفصيلة حائط خشبي بإضاءة مخفية",
+          "Wood wall detail with concealed lighting"
+        ],
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/room.webp",
+        "alt": [
+          "غرفة بتفاصيل إضاءة هندسية في السقف",
+          "Room with geometric ceiling lighting"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/wall-lights.webp",
+        "alt": [
+          "إضاءة حائط دائرية ودرجات رمادي",
+          "Circular wall lighting and grey finishes"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/bathroom.webp",
+        "alt": [
+          "حمام بتفاصيل فاتحة وإضاءة مراية",
+          "Light-toned bathroom with mirror lighting"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/shower.webp",
+        "alt": [
+          "تفاصيل الدش وتخزين مضيء جوه الحائط",
+          "Shower and illuminated wall niche"
+        ],
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/projects/kafr-el-sheikh/vanity.webp",
+        "alt": [
+          "حوض بتفاصيل معدنية دهبية",
+          "Vanity with brass-coloured fittings"
+        ],
+        "width": 1800,
+        "height": 1013
+      }
+    ],
+    "loc": [
+      "كفر الشيخ",
+      "Kafr El Sheikh"
+    ],
+    "video": {
+      "src": "assets/projects/kafr-el-sheikh/video.mp4",
+      "width": 540,
+      "height": 960,
+      "poster": "assets/projects/kafr-el-sheikh/hall.webp"
+    }
+  },
+  {
+    "id": "fayoum",
+    "n": [
+      "مشروع الفيوم",
+      "Fayoum Project"
+    ],
+    "desc": [
+      "في مشروع الفيوم، الإضاءة المخفية بتربط بين الريسبشن والسفرة، والخشب بيظهر في غرف النوم والدريسنج. المطبخ والحمامات فيهم درجات أغمق وتفاصيل مختلفة.",
+      "In this Fayoum project, concealed lighting connects the living and dining areas, while wood finishes carry through to the bedroom and dressing area. The kitchen and bathrooms use darker accents."
+    ],
+    "media": [
+      {
+        "src": "assets/projects/fayoum/living.webp",
+        "alt": [
+          "الريسبشن بإضاءة مخفية وقعدة باللون الأزرق والبيج",
+          "Living area with concealed lighting and blue and beige seating"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/dining.webp",
+        "alt": [
+          "السفرة وطاولة وكراسي بألوان فاتحة",
+          "Dining area with light-toned furniture"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/entry.webp",
+        "alt": [
+          "مدخل بإضاءة على الحائط وكونسول",
+          "Entry with wall lighting and a console"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/bedroom.webp",
+        "alt": [
+          "غرفة نوم بتفاصيل خشب وإضاءة دافية",
+          "Bedroom with wood details and warm lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/dressing.webp",
+        "alt": [
+          "دريسنج بأبواب زجاجية وإضاءة دافية",
+          "Dressing area with glass doors and warm lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/kitchen.webp",
+        "alt": [
+          "مطبخ بوحدات داكنة وجزيرة في المنتصف",
+          "Kitchen with dark cabinets and a central island"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/bathroom.webp",
+        "alt": [
+          "حمام فاتح بعروق داكنة",
+          "Light-toned bathroom with dark veining"
+        ],
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/projects/fayoum/dark-bathroom.webp",
+        "alt": [
+          "حمام بتشطيبات داكنة وإضاءة خطية",
+          "Bathroom with dark finishes and linear lighting"
+        ],
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "loc": [
+      "الفيوم",
+      "Fayoum"
+    ],
+    "video": {
+      "src": "assets/projects/fayoum/video.mp4",
+      "width": 960,
+      "height": 540,
+      "poster": "assets/projects/fayoum/video-poster.webp"
+    }
+  }
+];
+const SAMPLE_PROJECTS=[
  {id:'badya',n:['شقة باديا','Badya Apartment'],loc:['باديا، 6 أكتوبر','Badya, 6th of October'],area:165,t:'apt',sty:'modern',sv:'full',k:'living',p:0,dur:5},
  {id:'shorouk',n:['فيلا الشروق','El Shorouk Villa'],loc:['الشروق','El Shorouk'],area:320,t:'villa',sty:'neo',sv:'finish',k:'living',p:1,dur:8},
  {id:'nasr-city',n:['شقة مدينة نصر','Nasr City Apartment'],loc:['مدينة نصر','Nasr City'],area:140,t:'apt',sty:'modern',sv:'finish',k:'kitchen',p:2,dur:4},
  {id:'benha',n:['دوبلكس بنها','Benha Duplex'],loc:['بنها','Benha'],area:260,t:'duplex',sty:'neo',sv:'design',k:'bedroom',p:1,dur:0},
  {id:'narges',n:['شقة النرجس','El Narges Apartment'],loc:['النرجس، التجمع الخامس','El Narges, Fifth Settlement'],area:190,t:'apt',sty:'modern',sv:'full',k:'bedroom',p:3,dur:6},
  {id:'townhouse',n:['تاون هاوس','Townhouse'],loc:['القاهرة الجديدة','New Cairo'],area:280,t:'th',sty:'modern',sv:'full',k:'bath',p:0,dur:7}];
-const TY={apt:['شقة','Apartment'],villa:['فيلا','Villa'],th:['تاون هاوس','Townhouse'],duplex:['دوبلكس','Duplex']};
+const PRJ=[...VERIFIED_PROJECTS,...SAMPLE_PROJECTS.filter(x=>!VERIFIED_PROJECTS.some(v=>v.id===x.id))];
+const TY={apt:['شقة','Apartment'],villa:['فيلا','Villa'],th:['تاون هاوس','Townhouse'],duplex:['دوبلكس','Duplex'],office:['مقر شركة','Office']};
 const SV={full:['تشطيب وفرش متكامل','Finishing + furnishing'],finish:['تشطيب منفذ','Executed finishing'],design:['تصميم فقط','Design only']};
 const STY={modern:['مودرن','Modern'],neo:['نيو كلاسيك','Neo-classic']};
 const PK=[
@@ -246,7 +834,10 @@ const PH=(t,s,c='')=>`<section class="ph"><div class="w"><div class="crumb"><a h
 const HD=(t,s,a='')=>`<div class="hd"><div><h2>${t}</h2>${s?`<p class="lead">${s}</p>`:''}</div>${a}</div>`;
 
 /* ===== Reusable blocks ===== */
-const projCard=x=>`<a class="pc" href="#project-${x.id}">${fig(x.k,'render',x.p)}<h3>${L(x.n)}</h3><div class="meta"><span>${L(x.loc)}</span><span>${x.area} m²</span><span>${L(TY[x.t])}</span><span>${L(SV[x.sv])}</span></div></a>`;
+const projCard=x=>`<a class="pc" href="#project-${esc(x.id)}">${x.media?projectPhoto(x.media[0]):fig(x.k,'render',x.p)}<h3>${esc(L(x.n))}</h3><div class="meta">${projectMeta(x).map(v=>`<span>${esc(v)}</span>`).join('')}</div></a>`;
+const projectPhoto=(m,loading='lazy')=>`<div class="fig project-photo${m.height>m.width?' portrait':''}"><img src="${esc(m.src)}" alt="${esc(L(m.alt))}" width="${m.width}" height="${m.height}" loading="${loading}" decoding="async"></div>`;
+const projectMeta=x=>[L(x.loc),x.area?x.area+' m²':null,L(TY[x.t]),L(SV[x.sv])].filter(Boolean);
+const projectSamples=items=>items.some(x=>!x.media)?(items.some(x=>x.media)?`<p class="note">${T('بعض المشروعات المعروضة أمثلة توضيحية.','Some of the projects shown are illustrative examples.')}</p>`:SAMPLE()):'';
 const svcGrid=()=>`<div class="svc">${SVC.map(s=>`<a href="#services" data-svc="${s[0]}">${fig(s[3],'render',s[4])}<div class="tx"><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></a>`).join('')}</div>`;
 const offers=()=>CFG.offers.filter(o=>o.on).map(o=>`<div class="offer"><b>${L(o.t)}</b><a class="b" href="#book">${T('احجز معاينة','Book a visit')}</a></div>`).join('');
 const pkCards=()=>`<div class="pk">${PK.map(p=>`<article class="${p.hl?'hl':''}"><h3>${L(p.n)}</h3><p class="mut">${L(p.d)}</p><div class="pr">${egp(p.rate)}</div><span class="mut">${T('للمتر المربع تقريباً — طوب أحمر','per m², approx. — from red brick')}</span><ul>${p.r.slice(0,5).map(r=>`<li>${L(r)}</li>`).join('')}</ul><div class="btns"><a class="b ${p.hl?'':'o'}" href="#calculator" data-lvl="${p.id}">${T('احسب تكلفتك بالباقة دي','Estimate with this package')}</a></div></article>`).join('')}</div>`;
@@ -295,7 +886,7 @@ R.home=()=>`
 
 <section style="padding-top:0"><div class="w">${HD(T('خدماتنا','Our services'),T('كل اللي وحدتك محتاجاه تحت إدارة هندسية واحدة.','Everything your unit needs under one engineering team.'),`<a class="b o" href="#services">${T('كل الخدمات','All services')}</a>`)}${svcGrid()}</div></section>
 
-<section class="alt"><div class="w">${HD(T('أبرز المشروعات','Featured projects'),'',`<a class="b o" href="#projects">${T('كل المشروعات','All projects')}</a>`)}<div class="g3">${PRJ.slice(0,3).map(projCard).join('')}</div>${SAMPLE()}</div></section>
+<section class="alt"><div class="w">${HD(T('أبرز المشروعات','Featured projects'),'',`<a class="b o" href="#projects">${T('كل المشروعات','All projects')}</a>`)}<div class="g3">${PRJ.slice(0,3).map(projCard).join('')}</div>${projectSamples(PRJ.slice(0,3))}</div></section>
 
 <section><div class="w g2" style="align-items:center"><div><h2>${T('قبل وبعد','Before & after')}</h2><p class="lead">${T('حرّك المؤشر وشوف الوحدة نفسها من نفس الزاوية: من الطوب الأحمر للتسليم.','Drag the handle to see the same unit from the same angle: from red brick to handover.')}</p><a class="b o" href="#before-after">${T('كل مقارنات قبل وبعد','All before & after')}</a></div>${ba('living',1)}</div></section>
 
@@ -325,12 +916,23 @@ R.about=()=>PH(T('من نحن','About us'),T('شركة مصرية للتصميم
 R.services=()=>PH(T('خدماتنا','Our services'),T('اختار الخدمة اللي محتاجها، أو خلينا نديرلك المشروع كله.','Pick the service you need, or let us run the whole project.'))+`<section><div class="w">${SVC.map((s,i)=>`<div class="g2" id="svc-${s[0]}" style="align-items:center;padding:32px 0;border-bottom:1px solid var(--line)">${fig(s[3],'render',s[4])}<div><h2 style="font-size:30px">${L(s[1])}</h2><p class="lead">${L(s[2])}</p><div class="btns"><a class="b" href="#book" data-svcbook="${s[0]}">${T('اطلب الخدمة','Request this service')}</a><a class="b o" href="#projects">${T('مشروعات مشابهة','Related projects')}</a></div></div></div>`).join('')}</div></section>`;
 
 let F={t:'all',sty:'all',sv:'all'};
-R.projects=()=>PH(T('مشروعاتنا','Our projects'),T('صفّي المشروعات حسب نوع الوحدة والستايل والخدمة.','Filter projects by unit type, style and service.'))+`<section><div class="w"><div id="filt">${filters()}</div><div class="g3" id="plist">${plist()}</div>${SAMPLE()}</div></section>`;
+R.projects=()=>PH(T('مشروعاتنا','Our projects'),T('صفّي المشروعات حسب نوع الوحدة والستايل والخدمة.','Filter projects by unit type, style and service.'))+`<section><div class="w"><div id="filt">${filters()}</div><div class="g3" id="plist">${plist()}</div>${projectSamples(PRJ)}</div></section>`;
 function filters(){const g=(key,obj)=>`<div class="chips">${[['all',['الكل','All']],...Object.entries(obj)].map(([k,v])=>`<button class="chip" data-f="${key}" data-v="${k}" aria-pressed="${F[key]===k}">${L(v)}</button>`).join('')}</div>`;return g('t',TY)+g('sty',STY)+g('sv',SV)}
 function plist(){const l=PRJ.filter(x=>(F.t==='all'||x.t===F.t)&&(F.sty==='all'||x.sty===F.sty)&&(F.sv==='all'||x.sv===F.sv));return l.length?l.map(projCard).join(''):`<p>${T('مفيش مشروعات بالفلتر ده. جرّب تشيل فلتر.','No projects match. Try removing a filter.')}</p>`}
 
+function projectVideo(v){
+ const title=T('فيديو المشروع','Project video');
+ return `<section class="alt" aria-labelledby="project-video-title"><div class="w">${HD(`<span id="project-video-title">${title}</span>`,'')}<div class="project-video${v.height>v.width?' portrait':''}"><video controls playsinline preload="none" aria-label="${title}" src="${esc(v.src)}" width="${v.width}" height="${v.height}"${v.poster?` poster="${esc(v.poster)}"`:''}>${(v.captions||[]).map(c=>`<track kind="captions" src="${esc(c.src)}" srclang="${esc(c.lang)}" label="${esc(c.label)}">`).join('')}</video></div></div></section>`;
+}
+function verifiedProjectPage(x){
+ const facts=[[T('المنطقة','Location'),L(x.loc)],[T('المساحة','Area'),x.area?x.area+' m²':null],[T('نوع الوحدة','Unit'),L(TY[x.t])],[T('الستايل','Style'),L(STY[x.sty])],[T('الخدمة','Service'),L(SV[x.sv])],[T('مدة التنفيذ','Duration'),x.dur?x.dur+T(' شهور',' months'):null]].filter(([,value])=>value);
+ return PH(esc(L(x.n)),esc(L(x.loc)),` / <a href="#projects">${T('مشروعاتنا','Projects')}</a>`)+`<section><div class="w"><div class="project-cover">${projectPhoto(x.media[0],'eager')}</div>
+ ${facts.length?`<div class="facts">${facts.map(([label,value])=>`<div><span>${label}</span><b>${esc(value)}</b></div>`).join('')}</div>`:''}
+ <div class="g2" style="margin-top:40px"><div><h2>${T('تفاصيل المشروع','Project details')}</h2><p>${esc(L(x.desc))}</p></div><div class="card"><h3>${T('عايز تصميم أو تشطيب مشابه للمشروع ده؟','Want a design or finish like this one?')}</h3><p class="mut">${T('هنسجل المشروع ده في طلبك عشان فريق التصميم يبدأ منه.','We will attach this project to your request so the design team starts from it.')}</p><a class="b" href="#book" data-like="${esc(x.id)}">${T('عايز تصميم أو تشطيب مشابه للمشروع ده','I want something like this project')}</a></div></div></div></section>${x.video?projectVideo(x.video):''}${x.media.length>1?`<section><div class="w">${HD(T('صور المشروع','Project photos'),'')}<div class="project-gallery">${x.media.slice(1).map(m=>projectPhoto(m)).join('')}</div></div></section>`:''}`;
+}
 function projectPage(id){
  const x=PRJ.find(p=>p.id===id);if(!x)return R.projects();
+ if(x.media)return verifiedProjectPage(x);
  const sim=PRJ.filter(p=>p.id!==x.id&&(p.t===x.t||p.sty===x.sty)).slice(0,3);
  const facts=[[T('المنطقة','Location'),L(x.loc)],[T('المساحة','Area'),x.area+' m²'],[T('نوع الوحدة','Unit'),L(TY[x.t])],[T('الستايل','Style'),L(STY[x.sty])],[T('الخدمة','Service'),L(SV[x.sv])],[T('حالة الوحدة قبل البدء','Condition before'),T('طوب أحمر','Red brick')],[T('مدة التنفيذ','Duration'),x.dur?x.dur+T(' شهور',' months'):'—']];
  return PH(L(x.n),L(x.loc),` / <a href="#projects">${T('مشروعاتنا','Projects')}</a>`)+`<section><div class="w"><div class="gal">${fig(x.k,'real',x.p)}${fig('bedroom','real',x.p)}${fig('bath','real',x.p)}</div><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>${SAMPLE()}
@@ -340,8 +942,8 @@ function projectPage(id){
  <section class="alt"><div class="w"><h2>${T('رأي العميل','Client review')}</h2><p class="mut">${T('يظهر هنا بعد موافقة العميل.','Shown here once the client consents.')}</p><h2 style="margin-top:48px">${T('مشروعات مشابهة','Similar projects')}</h2><div class="g3">${sim.map(projCard).join('')}</div></div></section>`;
 }
 
-R['before-after']=()=>PH(T('قبل وبعد','Before & after'),T('نفس الوحدة، نفس الزاوية. حرّك المؤشر.','Same unit, same angle. Drag the handle.'))+`<section><div class="w g2">${PRJ.map(x=>`<div><h3>${L(x.n)} <span class="mut">— ${L(x.loc)}</span></h3>${ba(x.k,x.p)}</div>`).join('')}</div><div class="w">${SAMPLE()}</div></section>`;
-R['design-vs-reality']=()=>PH(T('التصميم مقابل التنفيذ','Design vs reality'),T('رندر معتمد جنب صورة التنفيذ الفعلي من نفس المشروع.','Approved render beside the built result from the same project.'))+`<section><div class="w">${PRJ.filter(x=>x.sv!=='design').map(x=>`<div style="margin-bottom:48px"><h3>${L(x.n)}</h3>${dvr(x.k,x.p)}</div>`).join('')}${SAMPLE()}</div></section>`;
+R['before-after']=()=>PH(T('قبل وبعد','Before & after'),T('نفس الوحدة، نفس الزاوية. حرّك المؤشر.','Same unit, same angle. Drag the handle.'))+`<section><div class="w g2">${SAMPLE_PROJECTS.filter(x=>PRJ.includes(x)).map(x=>`<div><h3>${L(x.n)} <span class="mut">— ${L(x.loc)}</span></h3>${ba(x.k,x.p)}</div>`).join('')}</div><div class="w">${SAMPLE()}</div></section>`;
+R['design-vs-reality']=()=>PH(T('التصميم مقابل التنفيذ','Design vs reality'),T('رندر معتمد جنب صورة التنفيذ الفعلي من نفس المشروع.','Approved render beside the built result from the same project.'))+`<section><div class="w">${SAMPLE_PROJECTS.filter(x=>PRJ.includes(x)&&x.sv!=='design').map(x=>`<div style="margin-bottom:48px"><h3>${L(x.n)}</h3>${dvr(x.k,x.p)}</div>`).join('')}${SAMPLE()}</div></section>`;
 
 R.packages=()=>PH(T('الباقات والأسعار','Packages & prices'),T('مواصفات واضحة، بنود مشمولة وغير مشمولة، وأسعار تقدر تقارنها.','Clear specs, what is and isn’t included, and prices you can compare.'))+`<section><div class="w">${offers()}${pkCards()}${SAMPLE()}</div></section>
 <section class="alt"><div class="w"><h2>${T('مقارنة الباقات','Compare packages')}</h2><div class="scroll"><table style="min-width:640px"><thead><tr><th>${T('البند','Item')}</th>${PK.map(p=>`<th>${L(p.n)}</th>`).join('')}</tr></thead><tbody><tr><td>${T('السعر التقديري / م²','Est. price / m²')}</td>${PK.map(p=>`<td><b>${egp(p.rate)}</b></td>`).join('')}</tr>${ROWS.map((r,i)=>`<tr><td>${L(r)}</td>${PK.map(p=>`<td>${L(p.r[i])}</td>`).join('')}</tr>`).join('')}<tr><td>${T('الضمان','Warranty')}</td>${PK.map(()=>`<td>${T('سنة على التشطيب + 25 سنة على المواسير وأسلاك السويدي المشمولة','1 year on finishing + 25 years on covered pipes and Elsewedy cables')}</td>`).join('')}</tr><tr><td>${T('التخصيص','Customisation')}</td>${PK.map(()=>`<td>${T('متاح بتعديل البنود','Available by changing items')}</td>`).join('')}</tr></tbody></table></div>
@@ -408,7 +1010,7 @@ R.book=()=>PH(T('احجز معاينة هندسية','Book a site visit'),T('4 �
 function bookBody(){
  const s=B.s,SVS={finish:['تشطيب','Finishing'],design:['تصميم','Design'],turnkey:['تشطيب وفرش','Finishing + furnishing'],reno:['تجديد','Renovation'],sup:['إشراف هندسي','Supervision']};
  const lk=B.like&&PRJ.find(p=>p.id===B.like);
- let h=`<form class="wiz" id="bform" novalidate><div class="bar">${BS.map((_,j)=>`<i class="${j<=s?'on':''}"></i>`).join('')}</div><h2 style="font-size:26px">${BS[s]}</h2>${lk?`<p class="offer">${T('المشروع اللي عجبك','Project you liked')}: <b>${L(lk.n)}</b></p>`:''}`;
+ let h=`<form class="wiz" id="bform" novalidate><div class="bar">${BS.map((_,j)=>`<i class="${j<=s?'on':''}"></i>`).join('')}</div><h2 style="font-size:26px">${BS[s]}</h2>${lk?`<p class="offer">${T('المشروع اللي عجبك','Project you liked')}: <b>${esc(L(lk.n))}</b></p>`:''}`;
  if(s===0)h+=`<div class="f"><label for="b-name">${T('الاسم','Name')}</label><input id="b-name" data-b="name" value="${esc(B.name)}" autocomplete="name"></div><div class="fr" style="grid-template-columns:110px 1fr"><div class="f"><label for="b-cc">${T('الكود','Code')}</label><select id="b-cc" data-b="cc" dir="ltr">${['+20','+966','+971','+965','+974','+973','+968','+1','+44','+49'].map(c=>`<option ${c===B.cc?'selected':''}>${c}</option>`).join('')}</select></div><div class="f"><label for="b-phone">${T('الموبايل / واتساب','Mobile / WhatsApp')}</label><input id="b-phone" data-b="phone" type="tel" dir="ltr" value="${esc(B.phone)}" autocomplete="tel-national"></div></div><div class="f"><label for="b-email">${T('البريد الإلكتروني (اختياري)','Email (optional)')}</label><input id="b-email" data-b="email" type="email" dir="ltr" value="${esc(B.email)}"></div>`;
  if(s===1)h+=`<div class="fr"><div class="f"><label for="b-unit">${T('نوع الوحدة','Unit type')}</label><select id="b-unit" data-b="unit">${Object.entries(CFG.unit).map(([k,o])=>`<option value="${k}" ${k===B.unit?'selected':''}>${L(o.n)}</option>`).join('')}</select></div><div class="f"><label for="b-area">${T('المساحة م²','Area m²')}</label><input id="b-area" data-b="area" type="number" inputmode="numeric" value="${esc(B.area)}"></div><div class="f"><label for="b-zone">${T('المنطقة والكمبوند','Area & compound')}</label><input id="b-zone" data-b="zone" value="${esc(B.zone)}"></div><div class="f"><label for="b-state">${T('حالة الوحدة','Condition')}</label><select id="b-state" data-b="state">${Object.entries(CFG.state).map(([k,o])=>`<option value="${k}" ${k===B.state?'selected':''}>${L(o.n)}</option>`).join('')}</select></div><div class="f"><label for="b-svc">${T('الخدمة المطلوبة','Service')}</label><select id="b-svc" data-b="svc">${Object.entries(SVS).map(([k,o])=>`<option value="${k}" ${k===B.svc?'selected':''}>${L(o)}</option>`).join('')}</select></div><div class="f"><label for="b-budget">${T('الميزانية المتاحة (اختياري)','Budget (optional)')}</label><input id="b-budget" data-b="budget" value="${esc(B.budget)}"></div><div class="f"><label for="b-recv">${T('موعد استلام الوحدة','Unit handover date')}</label><input id="b-recv" data-b="recv" type="month" value="${esc(B.recv)}"></div></div>`;
  if(s===2)h+=`<div class="f"><label for="b-date">${T('الموعد المفضل للمعاينة','Preferred visit date')}</label><input id="b-date" data-b="date" type="date" value="${esc(B.date)}"></div><div class="f"><label for="b-files">${T('ارفع الـLayout أو صور وفيديوهات الوحدة','Upload the layout or photos/videos of the unit')}</label><input id="b-files" type="file" multiple accept="image/*,video/*,.pdf,.dwg"><p class="note" id="bfl">${B.files.length?esc(B.files.join(', ')):''}</p></div><div class="f"><label for="b-notes">${T('ملاحظات','Notes')}</label><textarea id="b-notes" data-b="notes">${esc(B.notes)}</textarea></div>`;
