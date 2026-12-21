@@ -1060,9 +1060,9 @@ function go(){
 var heroT=null;
 function heroSlides(){
  clearInterval(heroT);heroT=null;
- const box=$('heroSlides');if(!box)return;
+ const box=$('#heroSlides');if(!box)return;
  const imgs=[...box.querySelectorAll('img')];
- const dots=$('heroDots');
+ const dots=$('#heroDots');
  if(imgs.length<2||!dots)return;
  const hydrate=()=>imgs.forEach(im=>{if(!im.getAttribute('src')&&im.dataset.src)im.src=im.dataset.src});
  dots.innerHTML=imgs.map((_,i)=>`<button type="button" aria-label="${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('');
