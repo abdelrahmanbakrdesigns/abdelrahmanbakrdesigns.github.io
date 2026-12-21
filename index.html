@@ -1057,7 +1057,7 @@ function go(){
  if(location.hash!=='#quick')scrollTo(0,0);else $('#quick')?.scrollIntoView();
  counters();heroSlides();
 }
-let heroT=null;
+var heroT=null;
 function heroSlides(){
  clearInterval(heroT);heroT=null;
  const box=$('heroSlides');if(!box)return;
