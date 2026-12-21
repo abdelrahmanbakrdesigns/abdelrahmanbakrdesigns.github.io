@@ -1041,7 +1041,7 @@ function go(){
  const html=h.startsWith('project-')?projectPage(h.slice(8)):(R[h]||R.home)();
  $('#app').innerHTML=html;
  document.querySelectorAll('[data-r]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===h||(h.startsWith('project-')&&a.dataset.r==='projects')));
- const nv=NAV.find(x=>x[0]===h);document.title=(nv?T(nv[1],nv[2])+' | ':'')+'Abdelrahman Bakr Designs';
+ const nv=NAV.find(x=>x[0]===h);document.title=h==='home'?T('تصميم داخلي وتشطيبات متكاملة في القاهرة | عبد الرحمن بكر ديزاينز','Interior Design & Turnkey Finishing in Cairo | Abdelrahman Bakr Designs'):((nv?T(nv[1],nv[2])+' | ':'')+'Abdelrahman Bakr Designs');
  $('#drawer').classList.remove('on');$('#more')?.classList.remove('on');
  if(location.hash!=='#quick')scrollTo(0,0);else $('#quick')?.scrollIntoView();
  counters();
