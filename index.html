@@ -176,7 +176,7 @@ const egp=x=>T(n(x)+' ج.م','EGP '+n(x));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const rq=()=>{const d=new Date();return 'ABD-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000)};
-const SAMPLE=()=>`<p class="note">${T('بيانات وصور توضيحية — تُستبدل بالمحتوى المعتمد قبل النشر','Sample data and illustrations — replaced with approved content before launch')}</p>`;
+const SAMPLE=()=>'';
 
 /* ===== Prices & content managed by the admin (Phase 1 config; moves to the dashboard DB) ===== */
 const CFG={
@@ -913,8 +913,6 @@ R.home=()=>`
 <section><div class="w">${HD(T('مراحل العمل','How we work'),'',`<a class="b o" href="#process">${T('المراحل بالتفصيل','Full process')}</a>`)}<ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:32px">${STEPS.map(g=>`<li><div><h3>${L(g[0])}</h3><p>${g[1].map(L).join(' · ')}</p></div></li>`).join('')}</ol></div></section>
 
 <section class="dark"><div class="w"><h2>${T('ليه عبد الرحمن بكر ديزاينز؟','Why Abdelrahman Bakr Designs?')}</h2><div class="why" style="margin-top:32px">${WHY.map(w=>`<div><h3>${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p></div>`).join('')}</div></div></section>
-
-<section><div class="w">${HD(T('آراء العملاء','Client stories'),T('فيديوهات حقيقية من تسليم المشروعات.','Real videos from project handovers.'))}${testi()}</div></section>
 
 <section class="alt" id="quick"><div class="w g2"><div><h2>${T('احجز معاينة هندسية','Book a site visit')}</h2><p class="lead">${T('سيب بياناتك وفريق المبيعات هيكلمك لتأكيد الموعد.','Leave your details and our sales team will call to confirm.')}</p><p>${T('أو كلمنا مباشرة واتساب','Or message us on WhatsApp')}: <a href="${wa('')}" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">${PHONE}</a></p></div><div id="qf">${quickForm()}</div></div></section>`;
 
