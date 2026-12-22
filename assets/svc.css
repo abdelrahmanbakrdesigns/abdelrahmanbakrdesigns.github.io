@@ -1,0 +1,58 @@
+/* Service pages — standalone stylesheet. Mirrors the palette and type of the main site:
+   black, white, accent #F6D845. Loaded only by /services/* pages. */
+:root{
+  color-scheme:light dark;
+  --ch:#000;--ow:#fff;--y:#F6D845;--gr:#B4B5B8;
+  --bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);
+  --mut:light-dark(#5f6064,#B4B5B8);--line:light-dark(#e3e3e5,#262626);
+  --stf:light-dark(#f4f4f5,#111);
+  --hd:'Inter Tight','Alexandria',sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'Inter','IBM Plex Sans Arabic',system-ui,sans-serif}
+h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,54px)}
+h2{font-size:clamp(24px,3.4vw,34px)}
+h3{font-size:19px;font-weight:500}
+p{margin:0 0 1em;max-width:72ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.lead{font-size:18px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+header.hd{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.hd .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.hd img{height:38px;width:auto}
+.hd .back{font:500 14px var(--hd);text-decoration:none;border-bottom:2px solid var(--y);padding-bottom:2px}
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(28px,4vw,48px)}
+.eyebrow{display:inline-block;font:500 13px var(--hd);letter-spacing:.08em;text-transform:uppercase;background:var(--y);color:#000;padding:6px 12px;border-radius:2px;margin-bottom:20px}
+.hero h1{max-width:20ch}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font:500 15px var(--hd);border-radius:2px}
+.b.y{background:var(--y);border-color:var(--y);color:#000}
+.b.o{background:transparent;color:var(--ink)}
+section{padding:clamp(36px,6vw,64px) 0}
+.alt{background:var(--stf)}
+figure{margin:0}
+figure img{width:100%;height:auto;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:10px}
+.grid2{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:1fr}
+@media(min-width:820px){.grid2{grid-template-columns:1.05fr .95fr;align-items:center}}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.clean li{position:relative;padding-inline-start:26px}
+ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:9px;height:9px;background:var(--y);border-radius:1px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:22px}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:52px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ink);font:500 14px var(--hd);border-radius:50%}
+.cta{background:var(--ch);color:var(--ow);border-radius:3px;padding:clamp(28px,5vw,52px)}
+.cta h2{color:var(--ow)}
+.cta .lead,.cta p{color:#cfcfd2}
+.cta .b{background:var(--y);border-color:var(--y);color:#000}
+.cta .b.o{background:transparent;border-color:#fff;color:#fff}
+footer.ft{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
+footer.ft .w{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer.ft a{text-decoration:none;border-bottom:1px solid var(--line)}
+[hidden]{display:none!important}
