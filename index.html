@@ -153,8 +153,6 @@ body:has(.ff) .fab{display:none}
 .ba-h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#151515;display:grid;place-items:center;font:700 16px sans-serif}
 .tg{position:absolute;top:14px;z-index:2;background:rgba(21,21,21,.75);color:#fff;font:500 13px var(--hd);padding:6px 12px}.tg.l{left:14px}.tg.r{right:14px}
 .ba:has(input:focus-visible){outline:3px solid #F6D845;outline-offset:3px}
-.dvr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px}
-.dvr figure{margin:0;position:relative}.dvr figcaption{position:absolute;top:14px;inset-inline-start:14px;background:rgba(21,21,21,.75);color:#fff;font:500 13px var(--hd);padding:6px 12px}
 </style>
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -254,10 +252,9 @@ function room(k='living',st='render',p=0){
 }
 const fig=(k,st,p)=>`<div class="fig">${room(k,st,p)}</div>`;
 const svcImg=s=>s[5]?`<div class="fig" style="aspect-ratio:16/10;${s[6]==='contain'?'background:#fff':''}"><img src="${s[5]}" alt="${esc(L(s[1]))}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:${s[6]||'cover'};display:block"></div>`:fig(s[3],'render',s[4]);
-const dvr=(k,p)=>`<div class="dvr"><figure>${fig(k,'render',p)}<figcaption>${T('التصميم 3D','3D design')}</figcaption></figure><figure>${fig(k,'real',p)}<figcaption>${T('التنفيذ الفعلي','Built result')}</figcaption></figure></div>`;
 
 /* ===== Content ===== */
-const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['finalfile','الملف النهائي للعميل','Final Client File'],['design-vs-reality','التصميم مقابل التنفيذ','Design vs Reality'],['packages','الباقات والأسعار','Packages',1],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['media','المركز الإعلامي','Media Center'],['blog','المقالات','Blog'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
+const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['finalfile','الملف النهائي للعميل','Final Client File'],['packages','الباقات والأسعار','Packages',1],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['media','المركز الإعلامي','Media Center'],['blog','المقالات','Blog'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
 const SVC=[
  ['2d',['التصميم ثنائي الأبعاد 2D','2D design'],['مخططات التوزيع والفرش والأسقف والكهرباء والسباكة جاهزة للتنفيذ.','Layout, furniture, ceiling, electrical and plumbing plans ready for site.'],'bedroom',2,'assets/services/2d-plan.webp','cover'],
  ['3d',['التصميم ثلاثي الأبعاد 3D','3D design'],['رندرات واقعية لكل فراغ قبل ما تبدأ أي أعمال في الموقع.','Photoreal renders of every space before any work starts on site.'],'living',3,'assets/services/3d-render.webp','cover'],
@@ -978,7 +975,6 @@ R.home=()=>`
 
 <section class="alt"><div class="w">${HD(T('أبرز المشروعات','Featured projects'),'',`<a class="b o" href="#projects">${T('كل المشروعات','All projects')}</a>`)}<div class="g3">${PRJ.slice(0,3).map(projCard).join('')}</div>${projectSamples(PRJ.slice(0,3))}</div></section>
 
-<section class="dark"><div class="w">${HD(T('التصميم مقابل التنفيذ','Design vs reality'),T('اللي بنعتمده معاك في الـ3D هو اللي بتستلمه في الموقع.','What you approve in 3D is what you receive on site.'),`<a class="b o" href="#design-vs-reality">${T('شاهد المقارنات','See comparisons')}</a>`)}${dvr('kitchen',0)}</div></section>
 
 <section><div class="w calc"><div><h2>${T('احسب تكلفة مشروعك','Estimate your project')}</h2><p class="lead">${T('أربع معلومات وتعرف نطاق ميزانيتك المبدئي.','Four answers and you get a first budget range.')}</p><div id="calcF">${calcForm(0)}</div></div><div class="res" id="calcR">${calcRes(0)}</div></div></section>
 
@@ -1023,12 +1019,10 @@ function projectPage(id){
  const facts=[[T('المنطقة','Location'),L(x.loc)],[T('المساحة','Area'),x.area+' m²'],[T('نوع الوحدة','Unit'),L(TY[x.t])],[T('الستايل','Style'),L(STY[x.sty])],[T('الخدمة','Service'),L(SV[x.sv])],[T('حالة الوحدة قبل البدء','Condition before'),T('طوب أحمر','Red brick')],[T('مدة التنفيذ','Duration'),x.dur?x.dur+T(' شهور',' months'):'—']];
  return PH(L(x.n),L(x.loc),` / <a href="#projects">${T('مشروعاتنا','Projects')}</a>`)+`<section><div class="w"><div class="gal">${fig(x.k,'real',x.p)}${fig('bedroom','real',x.p)}${fig('bath','real',x.p)}</div><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>${SAMPLE()}
  <div class="g2" style="margin-top:40px"><div><h2>${T('نطاق الأعمال وتفاصيل التصميم','Scope and design')}</h2><p>${T('تأسيسات كهرباء وسباكة كاملة، أرضيات بورسلين، أسقف جبس بورد بإضاءة مخفية، دهانات، أبواب، وتنسيق كامل مع مصنع الأثاث للمطبخ والدريسنج.','Full electrical and plumbing rough-ins, porcelain floors, gypsum ceilings with concealed lighting, paint, doors, and full coordination with the furniture factory for kitchen and dressing.')}</p><h3>${T('الخامات المستخدمة','Materials')}</h3><p class="mut">${T('بورسلين 60×120 · قشرة أرو طبيعي · دهانات مطفية · بروفايل LED · رخام للحمامات','Porcelain 60×120 · natural oak veneer · matt paint · LED profiles · marble in baths')}</p></div><div class="card"><h3>${T('عايز تصميم أو تشطيب مشابه للمشروع ده؟','Want a design or finish like this one?')}</h3><p class="mut">${T('هنسجل المشروع ده في طلبك عشان فريق التصميم يبدأ منه.','We will attach this project to your request so the design team starts from it.')}</p><a class="b" href="#book" data-like="${x.id}">${T('عايز تصميم أو تشطيب مشابه لمشروع ده','I want something like this project')}</a></div></div></div></section>
- <section class="alt"><div class="w"><h2>${T('التصميم مقابل التنفيذ','Design vs reality')}</h2>${dvr(x.k,x.p)}</div></section>
  <section><div class="w g2"><div class="slot" style="aspect-ratio:16/9"><h3>${T('فيديو جولة داخل المشروع','Project walkthrough video')}</h3><p>${T('يُضاف من لوحة التحكم','Added from the dashboard')}</p></div><div class="slot" style="aspect-ratio:16/9"><h3>${T('جولة افتراضية 360°','360° virtual tour')}</h3><p>${T('عند توفر التصوير المناسب','When 360° capture is available')}</p></div></div></section>
  <section class="alt"><div class="w"><h2>${T('رأي العميل','Client review')}</h2><p class="mut">${T('يظهر هنا بعد موافقة العميل.','Shown here once the client consents.')}</p><h2 style="margin-top:48px">${T('مشروعات مشابهة','Similar projects')}</h2><div class="g3">${sim.map(projCard).join('')}</div></div></section>`;
 }
 
-R['design-vs-reality']=()=>PH(T('التصميم مقابل التنفيذ','Design vs reality'),T('رندر معتمد جنب صورة التنفيذ الفعلي من نفس المشروع.','Approved render beside the built result from the same project.'))+`<section><div class="w">${SAMPLE_PROJECTS.filter(x=>PRJ.includes(x)&&x.sv!=='design').map(x=>`<div style="margin-bottom:48px"><h3>${L(x.n)}</h3>${dvr(x.k,x.p)}</div>`).join('')}${SAMPLE()}</div></section>`;
 
 const GL=[
  {f:'apartment-october',t:['شقة في أكتوبر','Apartment in October City'],s:['ريسبشن','Living area'],w:1800,hh:1500},
