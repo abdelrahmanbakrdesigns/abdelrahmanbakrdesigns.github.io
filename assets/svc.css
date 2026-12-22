@@ -25,6 +25,11 @@ img{display:block;max-width:100%}
 header.hd{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .hd .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .hd img{height:38px;width:auto}
+.hd .lk-l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hd .lk-d{display:none}:root:not([data-theme=light]) .hd .lk-l{display:block}}
+:root[data-theme=light] .hd .lk-d{display:block}:root[data-theme=light] .hd .lk-l{display:none}
+:root[data-theme=dark] .hd .lk-d{display:none}:root[data-theme=dark] .hd .lk-l{display:block}
+
 .hd .back{font:500 14px var(--hd);text-decoration:none;border-bottom:2px solid var(--y);padding-bottom:2px}
 .hero{padding:clamp(44px,7vw,88px) 0 clamp(28px,4vw,48px)}
 .eyebrow{display:inline-block;font:500 13px var(--hd);letter-spacing:.08em;text-transform:uppercase;background:var(--y);color:#000;padding:6px 12px;border-radius:2px;margin-bottom:20px}
