@@ -65,6 +65,22 @@ textarea{min-height:110px}.scroll{overflow-x:auto}.f{margin-bottom:16px}.fr{disp
 .dgl-x:hover,.dgl-p:hover,.dgl-n:hover{background:#F6D845;color:#000;border-color:#F6D845}
 .dgl-cap{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#fff;font:500 14px var(--hd);padding:0 60px}
 @media(max-width:600px){.dgl-p,.dgl-n{width:42px;height:42px}.dgl-x{width:42px;height:42px}}
+.ff{max-width:920px;margin:0 auto}
+.ff-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ff-count{font:500 14px var(--hd);color:var(--mut);letter-spacing:.04em}
+.ff-btns{display:flex;gap:8px}
+.ff-btns button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 20px/1 var(--hd);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ff-btns button:hover{background:#F6D845;color:#000;border-color:#F6D845}
+.ff-stage{position:relative;background:var(--stf);border:1px solid var(--line);border-radius:2px;overflow:hidden;touch-action:pan-y}
+.ff-stage img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;pointer-events:none}
+.ff-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font:400 22px/1 var(--hd);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ff-nav:hover{background:#F6D845;color:#000;border-color:#F6D845}
+.ff-p{inset-inline-start:12px}.ff-n{inset-inline-end:12px}
+.ff-prog{margin-top:12px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.ff-prog span{display:block;height:100%;width:1.33%;background:#F6D845;transition:width .25s}
+@media(max-width:600px){.ff-nav{width:38px;height:38px;font-size:18px}.ff-btns button{width:40px;height:40px}}
+body:has(.ff) .fab{display:none}
+
 @media(max-width:760px){
  [id^="svc-"] h2{font-size:24px!important;line-height:1.45}
  [id^="svc-"] .lead{text-wrap:balance}
@@ -241,7 +257,7 @@ const svcImg=s=>s[5]?`<div class="fig" style="aspect-ratio:16/10;${s[6]==='conta
 const dvr=(k,p)=>`<div class="dvr"><figure>${fig(k,'render',p)}<figcaption>${T('التصميم 3D','3D design')}</figcaption></figure><figure>${fig(k,'real',p)}<figcaption>${T('التنفيذ الفعلي','Built result')}</figcaption></figure></div>`;
 
 /* ===== Content ===== */
-const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['design-vs-reality','التصميم مقابل التنفيذ','Design vs Reality'],['packages','الباقات والأسعار','Packages',1],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['media','المركز الإعلامي','Media Center'],['blog','المقالات','Blog'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
+const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['finalfile','الملف النهائي للعميل','Final Client File'],['design-vs-reality','التصميم مقابل التنفيذ','Design vs Reality'],['packages','الباقات والأسعار','Packages',1],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['media','المركز الإعلامي','Media Center'],['blog','المقالات','Blog'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
 const SVC=[
  ['2d',['التصميم ثنائي الأبعاد 2D','2D design'],['مخططات التوزيع والفرش والأسقف والكهرباء والسباكة جاهزة للتنفيذ.','Layout, furniture, ceiling, electrical and plumbing plans ready for site.'],'bedroom',2,'assets/services/2d-plan.webp','cover'],
  ['3d',['التصميم ثلاثي الأبعاد 3D','3D design'],['رندرات واقعية لكل فراغ قبل ما تبدأ أي أعمال في الموقع.','Photoreal renders of every space before any work starts on site.'],'living',3,'assets/services/3d-render.webp','cover'],
@@ -1023,6 +1039,16 @@ const GL=[
  {f:'unit-badya',t:['وحدة في بادية','Unit in Badya'],s:['مطبخ','Kitchen'],w:1800,hh:1691},
  {f:'duplex-new-capital',t:['دوبلكس في العاصمة الإدارية','Duplex in the New Capital'],s:['تراس سفرة','Outdoor dining'],w:1800,hh:1350}
 ];
+const FFP=75;
+let ffI=0;
+function ffShow(n){const im=$('#ffImg');if(!im)return;ffI=(n%FFP+FFP)%FFP;const k=String(ffI+1).padStart(2,'0');im.src='assets/finalfile/p'+k+'.webp';im.alt=T('صفحة','Page')+' '+(ffI+1);const c=$('#ffC');if(c)c.textContent=(ffI+1)+' / '+FFP;const b=$('#ffBar');if(b)b.style.width=((ffI+1)/FFP*100)+'%';ffPre()}
+function ffPre(){[1,2].forEach(d=>{const k=String(((ffI+d)%FFP)+1).padStart(2,'0');const i=new Image();i.src='assets/finalfile/p'+k+'.webp'})}
+function ffStep(d){ffShow(ffI+d)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ff]');if(!b)return;ffStep(b.dataset.ff==='next'?1:-1)});
+addEventListener('keydown',e=>{if(location.hash.slice(1)!=='finalfile')return;if(e.key==='ArrowLeft'){ffStep(1)}else if(e.key==='ArrowRight'){ffStep(-1)}});
+let ffX=null;
+addEventListener('touchstart',e=>{const s=e.target.closest('.ff-stage');if(!s||!e.touches[0])return;ffX=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(ffX===null)return;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-ffX;ffX=null;if(Math.abs(dx)<40)return;ffStep(dx<0?1:-1)},{passive:true});
 let gI=0;
 function gOpen(i){const lb=$('#dglLb');if(!lb)return;gI=i;gShow();lb.hidden=false;lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function gShow(){const g=GL[gI],im=$('#dglImg');if(!g||!im)return;im.src='assets/gallery/'+g.f+'.webp';im.alt=L(g.t);$('#dglCap').textContent=L(g.t)+' — '+L(g.s)}
@@ -1030,6 +1056,7 @@ function gStep(d){if(!GL.length)return;gI=(gI+d+GL.length)%GL.length;gShow()}
 function gClose(){const lb=$('#dglLb');if(!lb)return;lb.hidden=true;lb.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){gOpen(+g.dataset.g);return}const b=e.target.closest('[data-lb]');if(b){const a=b.dataset.lb;if(a==='close'){gClose()}else{gStep(a==='next'?1:-1)}}});
 addEventListener('keydown',e=>{const lb=$('#dglLb');if(!lb||lb.hidden)return;if(e.key==='Escape'){gClose()}else if(e.key==='ArrowLeft'){gStep(1)}else if(e.key==='ArrowRight'){gStep(-1)}});
+R.finalfile=()=>PH(T('الملف النهائي للعميل','Final client file'),T('ده شكل الملف اللي بيستلمه العميل في آخر المشروع: كل مرحلة، وكل خامة، وكل اعتماد — صفحة بصفحة. اتفرج عليه هنا من غير تحميل.','This is the file a client receives at the end of a project: every stage, every material, every sign-off — page by page. Browse it here, nothing to download.'))+`<section><div class="w"><div class="ff"><div class="ff-top"><span class="ff-count" id="ffC" dir="ltr">1 / ${FFP}</span><div class="ff-btns"><button type="button" data-ff="prev" aria-label="${T('السابق','Previous')}">‹</button><button type="button" data-ff="next" aria-label="${T('التالي','Next')}">›</button></div></div><div class="ff-stage"><img id="ffImg" src="assets/finalfile/p01.webp" alt="${T('صفحة','Page')} 1" width="1080" height="1352" draggable="false"><button type="button" class="ff-nav ff-p" data-ff="prev" aria-label="${T('السابق','Previous')}">‹</button><button type="button" class="ff-nav ff-n" data-ff="next" aria-label="${T('التالي','Next')}">›</button></div><div class="ff-prog"><span id="ffBar"></span></div></div><p class="note">${T('الملف كامل بصفحاته، للعرض على الشاشة. مفيش نسخة للتحميل.','The complete file, for on-screen viewing. No download version.')}</p><div class="btns" style="margin-top:24px"><a class="b" href="#book">${T('احجز معاينة هندسية','Book a site visit')}</a><a class="b o" href="#packages">${T('شوف الباقات','See packages')}</a></div></div></section>`;
 R.gallery=()=>PH(T('معرض التصاميم','Design gallery'),T('تصاميم كاملة سلّمناها لعملائنا. اضغط على أي صورة تشوفها كبيرة، وتقلّب بينها بالسهمين.','Complete designs delivered to our clients. Tap any image to see it large and move between them with the arrows.'))+`<section><div class="w"><div class="dgl" id="dgl">${GL.map((g,i)=>`<figure class="dgl-i"><button type="button" class="dgl-b" data-g="${i}" aria-label="${esc(L(g.t))}"><img src="assets/gallery/${g.f}.webp" alt="${esc(L(g.t))}" width="${g.w}" height="${g.hh}" loading="lazy" decoding="async"></button><figcaption>${esc(L(g.t))}<span>${esc(L(g.s))}</span></figcaption></figure>`).join('')}</div><p class="note">${T('الصور بجودة عالية للعرض على الشاشة. اضغط على الصورة لعرضها بالحجم الكامل.','High-quality images for screen viewing. Tap an image to open it full size.')}</p></div></section>`+`<div class="dgl-lb" id="dglLb" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="${T('عرض الصورة','Image viewer')}"><button type="button" class="dgl-x" data-lb="close" aria-label="${T('إغلاق','Close')}">✕</button><button type="button" class="dgl-p" data-lb="prev" aria-label="${T('السابق','Previous')}">‹</button><button type="button" class="dgl-n" data-lb="next" aria-label="${T('التالي','Next')}">›</button><img class="dgl-img" id="dglImg" alt=""><div class="dgl-cap" id="dglCap"></div></div>`;
 R.packages=()=>PH(T('الباقات والأسعار','Packages & prices'),T('أربع مستويات تشطيب بأسعار رسمية للمتر المربع، وباقة فرش تُضاف لأي مستوى.','Four finishing levels with official per-m² prices, plus a furniture package you can add to any level.'))+`<section><div class="w">
 <div class="sysbtns"><a class="b" href="#projects">${T('نظام الإشراف','Supervision system')}</a><button type="button" class="b" data-pkgtop>${T('نظام الباقات','Package system')}</button></div>
