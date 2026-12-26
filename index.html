@@ -115,7 +115,7 @@ body:has(.ff) .fab{display:none}
 <header class="top"><div class="w">
 <a class="logo" href="#home"><img class="i d" src="assets/brand/logo-mark-dark.png" alt="عبد الرحمن بكر ديزاينز"><img class="i l" src="assets/brand/logo-mark-light.png" alt=""><img class="t d" src="assets/brand/logo-wordmark-dark.png" alt=""><img class="t l" src="assets/brand/logo-wordmark-light.png" alt=""></a>
 <nav class="nav" id="nav"></nav>
-<div class="act"><div class="hdr-phones" id="hph"></div><button class="lang" id="lang">EN</button><a class="b" href="#book" id="hbk">احجز معاينة</a><button class="burger" id="burger" aria-label="Menu">☰</button></div>
+<div class="act"><div class="phm"><button class="ph-toggle" id="phb" aria-expanded="false" aria-controls="phpop" aria-label="أرقام التليفون والواتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-2 1.3a12 12 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2c0 1.2-1 2.2-2.2 2.2A16.5 16.5 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></button><div class="ph-pop" id="phpop" hidden></div></div><button class="lang" id="lang">EN</button><a class="b" href="#book" id="hbk">احجز معاينة</a><button class="burger" id="burger" aria-label="Menu">☰</button></div>
 </div></header>
 <div class="drawer" id="drawer"></div>
 <main id="app"></main>
@@ -218,8 +218,15 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 .ph-btn{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:3px;font:400 13px var(--hd);text-decoration:none;color:inherit;white-space:nowrap}
 .ph-btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
 .ph-btn:hover{opacity:.82}
-.hdr-phones{display:none}
-@media(min-width:1620px){.hdr-phones{display:block;margin-inline-end:2px}.hdr-phones .phones{gap:4px}.hdr-phones .ph-row{flex-wrap:nowrap;gap:6px}.hdr-phones .ph-num{font-size:12px}.hdr-phones .ph-btn{min-height:28px;padding:0 7px;font-size:11px}}
+.phm{position:relative}
+.ph-toggle{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:none;color:var(--ink);border-radius:3px;cursor:pointer;padding:0}
+.ph-toggle svg{width:20px;height:20px}
+.ph-toggle:hover{border-color:var(--ink)}
+.ph-toggle[aria-expanded=true]{background:var(--y);border-color:var(--y);color:#000}
+.ph-pop{position:absolute;top:calc(100% + 10px);inset-inline-end:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px;z-index:70;min-width:260px;border-radius:4px}
+.ph-pop[hidden]{display:none}
+.ph-pop .ph-row{gap:10px}
+@media(max-width:700px){.ph-pop{position:fixed;inset-inline:12px;top:80px;min-width:0}.ph-pop .ph-row{justify-content:space-between}}
 .nav a,.more>button{flex-shrink:0}
 .ft .phones .ph-num{color:#fff}
 @media(max-width:420px){.ph-btn{min-height:40px;padding:0 14px}}
@@ -914,7 +921,13 @@ function chrome(){
  $('#lang').textContent=AR?'EN':'عربي';
  $('#hbk').textContent=$('#fbk').textContent=T('احجز معاينة','Book a site visit');
  $('#fwa').href=wa(T('السلام عليكم، عايز أستفسر عن خدمات عبد الرحمن بكر ديزاينز','Hello, I would like to ask about Abdelrahman Bakr Designs services'));
- $('#hph').innerHTML=phones();
+ const pp=$('#phpop');if(pp)pp.innerHTML=phones();
+ if(!window.__phWired){window.__phWired=1;
+  document.addEventListener('click',ev=>{const b=ev.target.closest('#phb'),pop=$('#phpop');if(!pop)return;
+   if(b){const open=pop.hasAttribute('hidden');pop.toggleAttribute('hidden',!open);b.setAttribute('aria-expanded',String(open));return}
+   if(!pop.contains(ev.target)){pop.setAttribute('hidden','');const t=$('#phb');if(t)t.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const pop=$('#phpop');if(pop&&!pop.hasAttribute('hidden')){pop.setAttribute('hidden','');const t=$('#phb');if(t)t.setAttribute('aria-expanded','false')}});
+ }
  const pr=NAV.filter(x=>x[3]),rest=NAV.filter(x=>!x[3]);
  $('#nav').innerHTML=pr.map(x=>`<a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<div class="more" id="more"><button aria-expanded="false" id="moreb">${T('المزيد ▾','More ▾')}</button><ul>${rest.map(x=>`<li><a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a></li>`).join('')}</ul></div>`;
  $('#drawer').innerHTML=NAV.map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<a href="#book"><b>${T('احجز معاينة هندسية','Book a site visit')}</b></a>`;
