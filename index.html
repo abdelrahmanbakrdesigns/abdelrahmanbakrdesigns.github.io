@@ -179,6 +179,7 @@ body:has(.ff) .fab{display:none}
 .tlb[hidden]{display:none}
 .tlb-box{position:relative;width:min(94vw,420px);max-height:92vh;aspect-ratio:9/16;background:#000}
 .tlb-box iframe{width:100%;height:100%;border:0;display:block}
+.tlb-alt{position:absolute;bottom:16px;inset-inline:0;text-align:center;color:#dcdcdc;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px}
 .tlb-x{position:absolute;top:-46px;inset-inline-end:0;background:transparent;color:#fff;border:1px solid #6b6b6b;width:38px;height:38px;font-size:17px;cursor:pointer;line-height:1}
 .pk ul{padding:0;list-style:none;margin:18px 0 24px;flex:1}.pk li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}th,td{padding:14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font:500 14px var(--hd);background:var(--stf)}
@@ -1097,9 +1098,10 @@ const TESTI=[
  {id:'1S7oAAQkk1KyJCEpPl6d64c-cn4vmKtqI',c:['الفيوم','Fayoum']}];
 const testiCards=()=>`<div class="tst">${TESTI.map((t,i)=>`<button type="button" class="tcard" data-tv="${i}" aria-label="${T('شاهد رأي عميل من','Watch the testimonial from')} ${T(t.c[0],t.c[1])}"><img src="assets/testimonials/t${i+1}.webp" alt="${T('رأي عميل من','Testimonial from')} ${T(t.c[0],t.c[1])}" width="720" height="1280" loading="lazy" decoding="async"><span class="tplay"><i>▶</i></span><span class="tcap">${T(t.c[0],t.c[1])}</span></button>`).join('')}</div>`;
 function tOpen(i){const t=TESTI[i];if(!t)return;let lb=document.getElementById('tlb');
- if(!lb){lb=document.createElement('div');lb.className='tlb';lb.id='tlb';lb.innerHTML='<div class="tlb-box"><button type="button" class="tlb-x" id="tlbx" aria-label="\u0625\u063a\u0644\u0627\u0642">\u2715</button><div id="tlbF"></div></div>';document.body.appendChild(lb)}
+ if(!lb){lb=document.createElement('div');lb.className='tlb';lb.id='tlb';lb.innerHTML='<div class="tlb-box"><button type="button" class="tlb-x" id="tlbx" aria-label="\u0625\u063a\u0644\u0627\u0642">\u2715</button><div id="tlbF"></div></div><a class="tlb-alt" id="tlbAlt" href="#" target="_blank" rel="noopener">'+T('الفيديو مش بيفتح؟ شغّله على درايف','Video not loading? Open it on Drive')+'</a>';document.body.appendChild(lb)}
  const f=document.getElementById('tlbF');if(!f)return;
  f.innerHTML='<iframe src="https://drive.google.com/file/d/'+t.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+t.c[0]+'"></iframe>';
+ const alt=document.getElementById('tlbAlt');if(alt)alt.href='https://drive.google.com/file/d/'+t.id+'/view';
  lb.hidden=false;document.body.style.overflow='hidden'}
 function tClose(){const lb=document.getElementById('tlb');if(!lb||lb.hidden)return;lb.hidden=true;const f=document.getElementById('tlbF');if(f)f.innerHTML='';document.body.style.overflow=''}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-tv]');if(c){tOpen(+c.dataset.tv);return}if(e.target.id==='tlb'||e.target.id==='tlbx'){tClose()}});
