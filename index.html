@@ -234,9 +234,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 .ph-toggle svg{width:20px;height:20px}
 .ph-toggle:hover{border-color:var(--ink)}
 .ph-toggle[aria-expanded=true]{background:var(--y);border-color:var(--y);color:#000}
-.ph-pop{position:absolute;top:calc(100% + 10px);inset-inline-end:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px;z-index:70;min-width:260px;border-radius:4px}
+.ph-pop{position:absolute;top:calc(100% + 10px);inset-inline-end:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.16);padding:14px;z-index:70;min-width:304px;border-radius:4px}
 .ph-pop[hidden]{display:none}
-.ph-pop .ph-row{gap:10px}
+.ph-pop .ph-row{gap:10px;flex-wrap:nowrap}
+.ph-pop .ph-btn{padding:0 10px;font-size:12.5px;min-height:34px}
 @media(max-width:700px){.ph-pop{position:fixed;inset-inline:12px;top:80px;min-width:0}.ph-pop .ph-row{justify-content:space-between}}
 .nav a,.more>button{flex-shrink:0}
 .ft .phones .ph-num{color:#fff}
