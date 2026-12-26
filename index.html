@@ -167,6 +167,19 @@ body:has(.ff) .fab{display:none}
 .pk .pr{font:300 34px/1 var(--hd);margin:14px 0 4px}.mut{color:var(--mut);font-size:14px}
 .pkn{font:600 12px/1 var(--hd);color:var(--mut);letter-spacing:.08em;vertical-align:middle;margin-inline-end:6px}
 .pkgfree{background:var(--y);color:#111;font:600 15px/1.5 var(--bd);padding:14px 18px;margin:0 0 22px;border-radius:2px}
+.tst{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.tst{grid-template-columns:repeat(4,1fr);gap:20px}}
+.tcard{position:relative;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;aspect-ratio:9/16;border-radius:2px;display:block}
+.tcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.tcard:hover img,.tcard:focus-visible img{transform:scale(1.04)}
+.tplay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.tplay i{width:62px;height:62px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-style:normal;font-size:20px;padding-inline-start:5px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.tcap{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;padding:34px 14px 14px;font:600 15px/1.3 var(--bd);text-align:start;pointer-events:none}
+.tlb{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:20px}
+.tlb[hidden]{display:none}
+.tlb-box{position:relative;width:min(94vw,420px);max-height:92vh;aspect-ratio:9/16;background:#000}
+.tlb-box iframe{width:100%;height:100%;border:0;display:block}
+.tlb-x{position:absolute;top:-46px;inset-inline-end:0;background:transparent;color:#fff;border:1px solid #6b6b6b;width:38px;height:38px;font-size:17px;cursor:pointer;line-height:1}
 .pk ul{padding:0;list-style:none;margin:18px 0 24px;flex:1}.pk li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}th,td{padding:14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font:500 14px var(--hd);background:var(--stf)}
 .offer{background:var(--y);color:#000;padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
@@ -279,7 +292,7 @@ const fig=(k,st,p)=>`<div class="fig">${room(k,st,p)}</div>`;
 const svcImg=s=>s[5]?`<div class="fig" style="aspect-ratio:16/10;${s[6]==='contain'?'background:#fff':''}"><img src="${s[5]}" alt="${esc(L(s[1]))}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:${s[6]||'cover'};display:block"></div>`:fig(s[3],'render',s[4]);
 
 /* ===== Content ===== */
-const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['finalfile','الملف النهائي للعميل','Final Client File'],['packages','الباقات والأسعار','Packages',1],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
+const NAV=[['home','الرئيسية','Home',1],['about','من نحن','About Us',1],['services','خدماتنا','Our Services',1],['projects','مشروعاتنا','Our Projects',1],['gallery','معرض التصاميم','Design Gallery',1],['finalfile','الملف النهائي للعميل','Final Client File'],['packages','الباقات والأسعار','Packages',1],['testimonials','آراء العملاء','Testimonials'],['calculator','احسب تكلفة مشروعك','Cost Calculator',1],['process','مراحل العمل','Our Process'],['warranty','الضمانات','Warranty'],['abroad','العملاء بالخارج','Abroad Clients'],['quiz','اكتشف ذوقك','Style Quiz'],['inspiration','مركز الإلهام','Inspiration'],['portal','حساب العميل','Client Portal'],['contact','تواصل معنا','Contact Us',1]];
 const SVC=[
  ['2d',['التصميم ثنائي الأبعاد 2D','2D design'],['مخططات التوزيع والفرش والأسقف والكهرباء والسباكة جاهزة للتنفيذ.','Layout, furniture, ceiling, electrical and plumbing plans ready for site.'],'bedroom',2,'assets/services/2d-plan.webp','cover'],
  ['3d',['التصميم ثلاثي الأبعاد 3D','3D design'],['رندرات واقعية لكل فراغ قبل ما تبدأ أي أعمال في الموقع.','Photoreal renders of every space before any work starts on site.'],'living',3,'assets/services/3d-render.webp','cover'],
@@ -1016,6 +1029,8 @@ R.home=()=>`
 
 <section class="dark"><div class="w"><h2>${T('ليه عبد الرحمن بكر ديزاينز؟','Why Abdelrahman Bakr Designs?')}</h2><div class="why" style="margin-top:32px">${WHY.map(w=>`<div><h3>${T(w[0],w[1])}</h3><p>${T(w[2],w[3])}</p></div>`).join('')}</div></div></section>
 
+<section><div class="w">${HD(T('آراء العملاء','Client testimonials'),T('عملاء اتكلموا بنفسهم عن تجربتهم معانا — من التسليم لحد آخر تفصيلة.','Clients speaking for themselves about working with us, from handover to the last detail.'),`<a class="b o" href="#testimonials">${T('كل الآراء','All testimonials')}</a>`)}${testiCards()}</div></section>
+
 <section class="alt" id="quick"><div class="w g2"><div><h2>${T('احجز معاينة هندسية','Book a site visit')}</h2><p class="lead">${T('سيب بياناتك وفريق المبيعات هيكلمك لتأكيد الموعد.','Leave your details and our sales team will call to confirm.')}</p><p>${T('أو كلمنا مباشرة واتساب','Or message us on WhatsApp')}: <a href="${wa('')}" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">${PHONE}</a></p></div><div id="qf">${quickForm()}</div></div></section>`;
 
 function quickForm(){return `<form class="wiz" id="qform" novalidate><div class="fr"><div class="f"><label for="q-name">${T('الاسم','Name')}</label><input id="q-name" required autocomplete="name"></div><div class="f"><label for="q-phone">${T('الموبايل / واتساب','Mobile / WhatsApp')}</label><input id="q-phone" type="tel" required autocomplete="tel" dir="ltr" placeholder="+20 1xx xxx xxxx"></div><div class="f"><label for="q-unit">${T('نوع الوحدة','Unit type')}</label><select id="q-unit">${Object.entries(CFG.unit).map(([k,o])=>`<option value="${k}">${L(o.n)}</option>`).join('')}</select></div><div class="f"><label for="q-area">${T('المساحة م²','Area m²')}</label><input id="q-area" type="number" inputmode="numeric"></div></div><p class="err" id="qerr" hidden></p><button class="b" type="submit">${T('اطلب المعاينة','Request the visit')}</button></form>`}
@@ -1075,6 +1090,20 @@ addEventListener('keydown',e=>{if(location.hash.slice(1)!=='finalfile')return;if
 let ffX=null;
 addEventListener('touchstart',e=>{const s=e.target.closest('.ff-stage');if(!s||!e.touches[0])return;ffX=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(ffX===null)return;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-ffX;ffX=null;if(Math.abs(dx)<40)return;ffStep(dx<0?1:-1)},{passive:true});
+const TESTI=[
+ {id:'1ibjdZB2loFYkpTvogwOnF3l9MCyU3wgN',c:['الإسكندرية','Alexandria']},
+ {id:'1zuKFMITvF3yV5JxIPk9OAFFdULM2kZNJ',c:['المنصورة','Mansoura']},
+ {id:'1nRenumlj7OYjUtWcJP3niiHNi0_Y31aE',c:['المعادي','Maadi']},
+ {id:'1S7oAAQkk1KyJCEpPl6d64c-cn4vmKtqI',c:['الفيوم','Fayoum']}];
+const testiCards=()=>`<div class="tst">${TESTI.map((t,i)=>`<button type="button" class="tcard" data-tv="${i}" aria-label="${T('شاهد رأي عميل من','Watch the testimonial from')} ${T(t.c[0],t.c[1])}"><img src="assets/testimonials/t${i+1}.webp" alt="${T('رأي عميل من','Testimonial from')} ${T(t.c[0],t.c[1])}" width="720" height="1280" loading="lazy" decoding="async"><span class="tplay"><i>▶</i></span><span class="tcap">${T(t.c[0],t.c[1])}</span></button>`).join('')}</div>`;
+function tOpen(i){const t=TESTI[i];if(!t)return;let lb=document.getElementById('tlb');
+ if(!lb){lb=document.createElement('div');lb.className='tlb';lb.id='tlb';lb.innerHTML='<div class="tlb-box"><button type="button" class="tlb-x" id="tlbx" aria-label="\u0625\u063a\u0644\u0627\u0642">\u2715</button><div id="tlbF"></div></div>';document.body.appendChild(lb)}
+ const f=document.getElementById('tlbF');if(!f)return;
+ f.innerHTML='<iframe src="https://drive.google.com/file/d/'+t.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+t.c[0]+'"></iframe>';
+ lb.hidden=false;document.body.style.overflow='hidden'}
+function tClose(){const lb=document.getElementById('tlb');if(!lb||lb.hidden)return;lb.hidden=true;const f=document.getElementById('tlbF');if(f)f.innerHTML='';document.body.style.overflow=''}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-tv]');if(c){tOpen(+c.dataset.tv);return}if(e.target.id==='tlb'||e.target.id==='tlbx'){tClose()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')tClose()});
 let gI=0;
 function gOpen(i){const lb=$('#dglLb');if(!lb)return;gI=i;gShow();lb.hidden=false;lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function gShow(){const g=GL[gI],im=$('#dglImg');if(!g||!im)return;im.src='assets/gallery/'+g.f+'.webp';im.alt=L(g.t);$('#dglCap').textContent=L(g.t)+' — '+L(g.s)}
@@ -1095,6 +1124,7 @@ ${SAMPLE()}</div></section>
 <div class="g2" style="margin-top:40px"><div><h3>${T('مشمول في كل المستويات','Included in every level')}</h3><ul>${INC.map(i=>`<li>${L(i)}</li>`).join('')}</ul></div><div><h3>${T('غير مشمول','Not included')}</h3><ul>${EXC.map(i=>`<li>${L(i)}</li>`).join('')}</ul></div></div></div></section>
 <section class="dark"><div class="w g2"><div><h2>${T('نظام الإشراف الهندسي','Engineering supervision system')}</h2><p class="lead">${T('مناسب لو عايز تختار وتشتري خاماتك بنفسك، والشركة تدير الفنيين والجودة والجدول الزمني.','Best if you want to choose and buy your own materials while we manage trades, quality and schedule.')}</p></div><div><div class="stats" style="border-color:#333"><div style="border-color:#333"><b>${CFG.sup[0]}–${CFG.sup[1]}%</b><span>${T('من قيمة الأعمال حسب المنطقة وحجم المشروع','of works value, by location and project size')}</span></div></div><p class="note">${T('النسب والمناطق والاستثناءات تُعتمد من الإدارة.','Rates, zones and exceptions are set by management.')}</p><a class="b" href="#book">${T('اسأل عن نظام الإشراف','Ask about supervision')}</a></div></div></section>`;
 
+R.testimonials=()=>PH(T('آراء العملاء','Client testimonials'),T('فيديوهات قصيرة لعملاء بيحكوا عن تجربتهم معانا. الفيديو بيشتغل بس لما تدوس عليه.','Short videos of clients talking about their experience with us. A video only loads when you press play.'))+`<section><div class="w">${testiCards()}<div class="btns" style="margin-top:32px"><a class="b" href="#book">${T('احجز معاينة هندسية','Book a site visit')}</a><a class="b o" href="#projects">${T('شوف المشروعات','See the projects')}</a></div></div></section>`;
 R.calculator=()=>PH(T('احسب تكلفة مشروعك','Cost calculator'),T('تصور مبدئي لميزانيتك مبني على الأسعار المعتمدة من الإدارة.','A first budget picture based on management-approved prices.'))+`<section><div class="w calc"><div id="calcF">${calcForm(1)}</div><div class="res" id="calcR">${calcRes(1)}</div></div><div class="w"><p class="note">${T('الأسعار في الحاسبة تقديرية وبتتحدد نهائياً بعد المعاينة.','Calculator prices are estimates and are finalised after the site visit.')}</p></div></section>`;
 
 R.process=()=>PH(T('مراحل العمل','Our process'),T('17 خطوة من أول مكالمة لحد خدمة ما بعد البيع.','17 steps from the first call to after-sales service.'))+`<section><div class="w" style="max-width:860px"><ol class="steps">${STEPS.map(g=>`<li style="display:block;border:0;padding:0"><p class="phase">${L(g[0])}</p><ol class="steps" style="counter-reset:none">${g[1].map(s=>`<li><div><h3>${L(s)}</h3></div></li>`).join('')}</ol></li>`).join('')}</ol></div></section>`;
