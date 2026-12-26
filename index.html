@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="تصميم داخلي وتشطيبات متكاملة في القاهرة | عبد الرحمن بكر ديزاينز">
 <meta name="twitter:description" content="تصميم داخلي وتشطيبات متكاملة: تصميم 2D و3D، تنفيذ وإشراف هندسي، مطابخ وأثاث بمقاسات موقعك، وحاسبة تكلفة لمشروعك. احجز معاينة هندسية.">
 <meta name="twitter:image" content="https://abdelrahmanbakrdesigns.github.io/assets/projects/badya/bedroom.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"عبد الرحمن بكر ديزاينز","alternateName":"Abdelrahman Bakr Designs","url":"https://abdelrahmanbakrdesigns.github.io/","image":"https://abdelrahmanbakrdesigns.github.io/assets/projects/badya/bedroom.webp","telephone":"+201133978382","description":"شركة تصميم داخلي وتشطيبات متكاملة: تصميم 2D و3D، تنفيذ وإشراف هندسي، مطابخ وأثاث بمقاسات الموقع.","address":{"@type":"PostalAddress","addressLocality":"المقطم","addressRegion":"القاهرة","addressCountry":"EG"},"areaServed":[{"@type":"City","name":"القاهرة"},{"@type":"City","name":"الجيزة"},{"@type":"City","name":"القاهرة الجديدة"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"عبد الرحمن بكر ديزاينز","alternateName":"Abdelrahman Bakr Designs","url":"https://abdelrahmanbakrdesigns.github.io/","image":"https://abdelrahmanbakrdesigns.github.io/assets/projects/badya/bedroom.webp","telephone":["+201018897939","+201133978382"],"description":"شركة تصميم داخلي وتشطيبات متكاملة: تصميم 2D و3D، تنفيذ وإشراف هندسي، مطابخ وأثاث بمقاسات الموقع.","address":{"@type":"PostalAddress","addressLocality":"المقطم","addressRegion":"القاهرة","addressCountry":"EG"},"areaServed":[{"@type":"City","name":"القاهرة"},{"@type":"City","name":"الجيزة"},{"@type":"City","name":"القاهرة الجديدة"}]}</script>
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/brand/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -115,11 +115,11 @@ body:has(.ff) .fab{display:none}
 <header class="top"><div class="w">
 <a class="logo" href="#home"><img class="i d" src="assets/brand/logo-mark-dark.png" alt="عبد الرحمن بكر ديزاينز"><img class="i l" src="assets/brand/logo-mark-light.png" alt=""><img class="t d" src="assets/brand/logo-wordmark-dark.png" alt=""><img class="t l" src="assets/brand/logo-wordmark-light.png" alt=""></a>
 <nav class="nav" id="nav"></nav>
-<div class="act"><button class="lang" id="lang">EN</button><a class="b" href="#book" id="hbk">احجز معاينة</a><button class="burger" id="burger" aria-label="Menu">☰</button></div>
+<div class="act"><div class="hdr-phones" id="hph"></div><button class="lang" id="lang">EN</button><a class="b" href="#book" id="hbk">احجز معاينة</a><button class="burger" id="burger" aria-label="Menu">☰</button></div>
 </div></header>
 <div class="drawer" id="drawer"></div>
 <main id="app"></main>
-<div class="fab"><a class="wa" id="fwa" href="https://wa.me/201133978382" target="_blank" rel="noopener">WhatsApp</a><a class="bk" href="#book" id="fbk">احجز معاينة</a></div>
+<div class="fab"><a class="wa" id="fwa" href="https://wa.me/201018897939" target="_blank" rel="noopener">WhatsApp</a><a class="bk" href="#book" id="fbk">احجز معاينة</a></div>
 
 <style>
 .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:end;background:#000;border-bottom:6px solid var(--y);color:var(--ow);overflow:hidden;padding:0}
@@ -211,12 +211,24 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 .ft .soc{display:flex;gap:10px;margin-top:6px}.ft .soc a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;padding:0;border:1px solid #333;border-radius:50%;color:#d0d1d3;transition:background .2s,color .2s,border-color .2s}
 .ft .soc a:hover{background:var(--y);border-color:var(--y);color:#000}.ft .soc svg{width:19px;height:19px;display:block}
 </style>
+<style>
+.phones{display:flex;flex-direction:column;gap:10px}
+.ph-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ph-num{font:500 15px var(--hd);direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+.ph-btn{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:3px;font:400 13px var(--hd);text-decoration:none;color:inherit;white-space:nowrap}
+.ph-btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.ph-btn:hover{opacity:.82}
+.hdr-phones{display:none}
+@media(min-width:1240px){.hdr-phones{display:block;margin-inline-end:4px}.hdr-phones .ph-row{flex-wrap:nowrap}.hdr-phones .ph-num{font-size:13px}.hdr-phones .ph-btn{min-height:32px;padding:0 9px;font-size:12px}}
+.ft .phones .ph-num{color:#fff}
+@media(max-width:420px){.ph-btn{min-height:40px;padding:0 14px}}
+</style>
 
 <footer class="ft"><div class="w" id="ft"></div></footer>
 
 <script>
 {
-const WA='201133978382',PHONE='01133978382';
+const PHONES=['01018897939','01133978382'];const WA='201018897939',PHONE=PHONES[0];
 let AR=true;
 try{AR=localStorage.getItem('abd-lang')!=='en'}catch(e){}
 const T=(a,e)=>AR?a:e, L=x=>Array.isArray(x)?x[AR?0:1]:x;
@@ -224,6 +236,9 @@ const n=x=>Math.round(x).toLocaleString('en-US');
 const egp=x=>T(n(x)+' ج.م','EGP '+n(x));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const waNum=n=>'https://wa.me/20'+n.slice(1);
+const telNum=n=>'tel:+20'+n.slice(1);
+const phones=(cls='')=>`<div class="phones ${cls}">${PHONES.map(n=>`<div class="ph-row"><span class="ph-num" dir="ltr">${n}</span><a class="ph-btn" href="${telNum(n)}">${T('اتصال','Call')}</a><a class="ph-btn wa" href="${waNum(n)}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('')}</div>`;
 const rq=()=>{const d=new Date();return 'ABD-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000)};
 const SAMPLE=()=>'';
 
@@ -898,10 +913,11 @@ function chrome(){
  $('#lang').textContent=AR?'EN':'عربي';
  $('#hbk').textContent=$('#fbk').textContent=T('احجز معاينة','Book a site visit');
  $('#fwa').href=wa(T('السلام عليكم، عايز أستفسر عن خدمات عبد الرحمن بكر ديزاينز','Hello, I would like to ask about Abdelrahman Bakr Designs services'));
+ $('#hph').innerHTML=phones();
  const pr=NAV.filter(x=>x[3]),rest=NAV.filter(x=>!x[3]);
  $('#nav').innerHTML=pr.map(x=>`<a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<div class="more" id="more"><button aria-expanded="false" id="moreb">${T('المزيد ▾','More ▾')}</button><ul>${rest.map(x=>`<li><a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a></li>`).join('')}</ul></div>`;
  $('#drawer').innerHTML=NAV.map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<a href="#book"><b>${T('احجز معاينة هندسية','Book a site visit')}</b></a>`;
- $('#ft').innerHTML=`<div class="g"><div><a class="logo" href="#home" style="display:flex"><img class="i l" src="assets/brand/logo-mark-light.png" alt="عبد الرحمن بكر ديزاينز"><img class="t l" src="assets/brand/logo-wordmark-light.png" alt=""></a><p style="margin-top:18px">${T('التصميم والتشطيب والفرش المتكامل.','Integrated design, finishing and furnishing.')}</p><p>${T('واتساب وتليفون','WhatsApp & phone')}: <a href="${wa('')}" style="display:inline;direction:ltr">${PHONE}</a></p></div>
+ $('#ft').innerHTML=`<div class="g"><div><a class="logo" href="#home" style="display:flex"><img class="i l" src="assets/brand/logo-mark-light.png" alt="عبد الرحمن بكر ديزاينز"><img class="t l" src="assets/brand/logo-wordmark-light.png" alt=""></a><p style="margin-top:18px">${T('التصميم والتشطيب والفرش المتكامل.','Integrated design, finishing and furnishing.')}</p><p style="margin-bottom:6px">${T('واتساب وتليفون','WhatsApp & phone')}:</p>${phones()}</div>
  <div><h4>${T('الشركة','Company')}</h4>${NAV.slice(0,8).map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')}</div>
  <div><h4>${T('للعملاء','For clients')}</h4>${NAV.slice(8).map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')}</div>
  <div><h4>${T('شركات عبد الرحمن بكر','Abdelrahman Bakr companies')}</h4><a href="#home">Abdelrahman Bakr Designs</a><a href="https://abdelrahmanbakrfurniture.github.io/" target="_blank" rel="noopener">Abdelrahman Bakr Furniture</a><span style="display:block;padding:4px 0;color:#8a8b8f">Abdelrahman Bakr Development</span><h4 style="margin-top:20px">${T('تابعنا','Follow us')}</h4><div class="soc"><a href="https://www.facebook.com/people/Abdelrahman-Bakr-Designs/61556215675002/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.6h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.6-1.5h1.4V4.4c-.4 0-1.4-.1-2.5-.1-2.3 0-3.9 1.4-3.9 4v2.1H7.6v3h2.5V21h3.4z"/></svg></a><a href="https://www.instagram.com/a.bakr.designs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.9" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@abdelrahman.bakr2" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.7 3h-2.6v11.4a2.5 2.5 0 1 1-2.1-2.5V9.2A5.2 5.2 0 1 0 16.7 14V8.6a5.4 5.4 0 0 0 3.3 1.1V7.1a3.3 3.3 0 0 1-3.3-3.3z"/></svg></a><a href="https://www.youtube.com/@abdelrahman-bakr" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="4" fill="currentColor"/><path d="M10.4 9.4l5.2 2.6-5.2 2.6z" fill="#000"/></svg></a></div></div></div>
@@ -1111,7 +1127,7 @@ function portDash(){
  <div class="g3" style="margin-top:24px">${[['صور التنفيذ','Site photos'],['فيديوهات الموقع','Site videos'],['التقارير الهندسية','Engineering reports'],['التصميمات المعتمدة','Approved designs'],['المقايسة المعتمدة','Approved BOQ'],['العقد والمستندات','Contract & documents'],['اعتمادات الخامات','Material approvals'],['طلبات التعديل','Change requests'],['شهادات الضمان','Warranty certificates'],['طلبات الصيانة','Maintenance requests']].map(x=>`<div class="card"><h3 style="font-size:17px">${T(x[0],x[1])}</h3><p class="mut" style="margin:0">${T('يتحدث من لوحة التحكم','Updated from the dashboard')}</p></div>`).join('')}</div>`;
 }
 
-R.contact=()=>PH(T('تواصل معنا','Contact us'),'')+`<section><div class="w g2"><div><h2>${T('كلمنا','Talk to us')}</h2><p class="lead">${T('واتساب وتليفون','WhatsApp & phone')}: <a href="${wa('')}" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">${PHONE}</a></p><p>${T('المقطم، القاهرة','Mokattam, Cairo')}</p><a class="b" href="#book">${T('احجز معاينة هندسية','Book a site visit')}</a></div><div id="qf">${quickForm()}</div></div></section>`;
+R.contact=()=>PH(T('تواصل معنا','Contact us'),'')+`<section><div class="w g2"><div><h2>${T('كلمنا','Talk to us')}</h2><p class="lead">${T('واتساب وتليفون','WhatsApp & phone')}:</p>${phones()}<p>${T('المقطم، القاهرة','Mokattam, Cairo')}</p><a class="b" href="#book">${T('احجز معاينة هندسية','Book a site visit')}</a></div><div id="qf">${quickForm()}</div></div></section>`;
 
 /* Booking wizard */
 let B={s:0,name:'',cc:'+20',phone:'',email:'',unit:'apt',area:'',zone:'',state:'brick',svc:'finish',budget:'',recv:'',date:'',notes:'',like:'',files:[]};
