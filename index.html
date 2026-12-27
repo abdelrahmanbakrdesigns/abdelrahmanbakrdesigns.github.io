@@ -249,15 +249,18 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 
 <script>
 {
-const PHONES=['01018897939','01133978382'];const WA='201018897939',PHONE=PHONES[0];
+/* زائر إعلان YouTube (?src=yt أو gclid/gbraid/wbraid): رقم واحد بس، والمصدر مكتوب في رسالة واتساب */
+let YT=false;
+try{const q=new URLSearchParams(location.search);if(q.get('src')==='yt'||q.has('gclid')||q.has('gbraid')||q.has('wbraid'))sessionStorage.setItem('abd-src','yt');YT=sessionStorage.getItem('abd-src')==='yt'}catch(e){YT=/[?&](src=yt|gclid=|gbraid=|wbraid=)/.test(location.search)}
+const PHONES=YT?['01133978382']:['01018897939','01133978382'];const WA='20'+PHONES[0].slice(1),PHONE=PHONES[0];
 let AR=true;
 try{AR=localStorage.getItem('abd-lang')!=='en'}catch(e){}
 const T=(a,e)=>AR?a:e, L=x=>Array.isArray(x)?x[AR?0:1]:x;
 const n=x=>Math.round(x).toLocaleString('en-US');
 const egp=x=>T(n(x)+' ج.م','EGP '+n(x));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const waNum=n=>'https://wa.me/20'+n.slice(1);
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(YT?t+'\n(من إعلان YouTube)':t);
+const waNum=n=>YT?wa(T('السلام عليكم، عايز أستفسر عن التشطيب','Hello, I would like to ask about finishing')):'https://wa.me/20'+n.slice(1);
 const telNum=n=>'tel:+20'+n.slice(1);
 const phones=(cls='')=>`<div class="phones ${cls}">${PHONES.map(n=>`<div class="ph-row"><span class="ph-num" dir="ltr">${n}</span><a class="ph-btn" href="${telNum(n)}">${T('اتصال','Call')}</a><a class="ph-btn wa" href="${waNum(n)}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('')}</div>`;
 const rq=()=>{const d=new Date();return 'ABD-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000)};
