@@ -106,7 +106,8 @@ body:has(.ff) .fab{display:none}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .drawer{display:none;position:fixed;inset:72px 0 0;background:var(--bg);overflow:auto;z-index:49;padding:16px}
 .drawer.on{display:block}.drawer a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;font:400 18px var(--hd)}
-@media(max-width:1279px){.nav{display:none}.burger{display:block}.act{margin-inline-start:auto}.act .b{display:none}}
+@media(max-width:999px){.nav{display:none}.burger{display:block}.act{margin-inline-start:auto}.act .b{display:none}}
+@media(min-width:1000px) and (max-width:1279px){.nav a,.more>button{padding:8px 5px;font-size:12px}.top .logo .t{width:128px}.act .b{padding:0 10px;font-size:12.5px}}
 .fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:40;display:flex;gap:10px}
 .fab a{min-height:52px;padding:0 18px;display:flex;align-items:center;gap:8px;text-decoration:none;font:500 14px var(--hd);box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
 .fab .wa{background:#1f7a4d;color:#fff;border-radius:26px}.fab .bk{background:var(--y);color:#000;border-radius:26px}
@@ -941,7 +942,25 @@ function chrome(){
   document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const pop=$('#phpop');if(pop&&!pop.hasAttribute('hidden')){pop.setAttribute('hidden','');const t=$('#phb');if(t)t.setAttribute('aria-expanded','false')}});
  }
  const pr=NAV.filter(x=>x[3]),rest=NAV.filter(x=>!x[3]);
- $('#nav').innerHTML=pr.map(x=>`<a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<div class="more" id="more"><button aria-expanded="false" id="moreb">${T('المزيد ▾','More ▾')}</button><ul>${rest.map(x=>`<li><a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a></li>`).join('')}</ul></div>`;
+ window.__renderNav=function(){
+  const nav=$('#nav');if(!nav)return;
+  const prim=NAV.filter(x=>x[3]),rest=NAV.filter(x=>!x[3]);
+  const DROP=['about','calculator','packages','gallery','projects','services'];
+  const drop=new Set();
+  const build=()=>{
+   const shown=prim.filter(x=>!drop.has(x[0]));
+   const extra=prim.filter(x=>drop.has(x[0])).concat(rest).sort((a,b)=>NAV.indexOf(a)-NAV.indexOf(b));
+   nav.innerHTML=shown.map(x=>`<a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<div class="more" id="more"><button aria-expanded="false" id="moreb">${T('المزيد ▾','More ▾')}</button><ul>${extra.map(x=>`<li><a href="#${x[0]}" data-r="${x[0]}">${T(x[1],x[2])}</a></li>`).join('')}</ul></div>`;
+  };
+  build();
+  if(getComputedStyle(nav).display==='none')return;
+  let i=0;
+  while(nav.scrollWidth>nav.clientWidth+1&&i<DROP.length){drop.add(DROP[i++]);build()}
+  const h=(location.hash||'#home').slice(1);
+  nav.querySelectorAll('[data-r]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===h||(h.startsWith('project-')&&a.dataset.r==='projects')));
+ };
+ window.__renderNav();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>window.__renderNav&&window.__renderNav());
  $('#drawer').innerHTML=NAV.map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')+`<a href="#book"><b>${T('احجز معاينة هندسية','Book a site visit')}</b></a>`;
  $('#ft').innerHTML=`<div class="g"><div><a class="logo" href="#home" style="display:flex"><img class="i l" src="assets/brand/logo-mark-light.png" alt="عبد الرحمن بكر ديزاينز"><img class="t l" src="assets/brand/logo-wordmark-light.png" alt=""></a><p style="margin-top:18px">${T('التصميم والتشطيب والفرش المتكامل.','Integrated design, finishing and furnishing.')}</p><p style="margin-bottom:6px">${T('واتساب وتليفون','WhatsApp & phone')}:</p>${phones()}</div>
  <div><h4>${T('الشركة','Company')}</h4>${NAV.slice(0,8).map(x=>`<a href="#${x[0]}">${T(x[1],x[2])}</a>`).join('')}</div>
@@ -1227,6 +1246,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 addEventListener('hashchange',go);
 $('#lang').onclick=()=>{AR=!AR;try{localStorage.setItem('abd-lang',AR?'ar':'en')}catch(e){}chrome();go()};
 $('#burger').onclick=()=>$('#drawer').classList.toggle('on');
+addEventListener('resize',()=>{clearTimeout(window.__nvT);window.__nvT=setTimeout(()=>window.__renderNav&&window.__renderNav(),150)});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t){$('#more')?.classList.remove('on');return}
  if(t.id==='moreb'){const m=$('#more');m.classList.toggle('on');t.setAttribute('aria-expanded',m.classList.contains('on'));return}
