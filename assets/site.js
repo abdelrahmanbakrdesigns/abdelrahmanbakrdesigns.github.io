@@ -49,6 +49,8 @@ const SVC=[
 const VERIFIED_PROJECTS = [
  {
   "id": "badya",
+  "area": 210,
+  "dur": 6,
   "n": [
    "شقة باديا",
    "Badya Apartment"
@@ -156,6 +158,9 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "shorouk-villa",
+  "area": 500,
+  "approx": true,
+  "dur": 5,
   "n": [
    "فيلا الشروق",
    "El Shorouk Villa"
@@ -272,6 +277,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "maadi",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع المعادي",
    "Maadi Project"
@@ -369,6 +376,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "fayoum",
+  "area": 150,
+  "dur": 3,
   "n": [
    "مشروع الفيوم",
    "Fayoum Project"
@@ -466,6 +475,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "khamayel",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع الخمايل",
    "El Khamayel Project"
@@ -563,6 +574,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "alexandria",
+  "area": 190,
+  "dur": 5,
   "n": [
    "مشروع الإسكندرية",
    "Alexandria Project"
@@ -660,6 +673,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "shorouk-furnished",
+  "area": 120,
+  "dur": 2.5,
   "n": [
    "شقة الشروق",
    "El Shorouk Apartment"
@@ -761,6 +776,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "zahraa-maadi",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع زهراء المعادي",
    "Zahraa El Maadi Project"
@@ -858,6 +875,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "october",
+  "area": 120,
+  "dur": 2.5,
   "n": [
    "مشروع أكتوبر",
    "October Project"
@@ -955,6 +974,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "masrawya",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع المصراوية",
    "El Masrawya Project"
@@ -1037,6 +1058,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "andalus",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع الأندلس",
    "El Andalus Project"
@@ -1134,6 +1157,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "rock-vera",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع روك فيرا",
    "Rock Vera Project"
@@ -1222,6 +1247,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "banha",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع بنها",
    "Banha Project"
@@ -1310,6 +1337,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "kafr-el-sheikh",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع كفر الشيخ",
    "Kafr El Sheikh Project"
@@ -1406,6 +1435,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "lotus",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع اللوتس",
    "El Lotus Project"
@@ -1494,6 +1525,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "shamaliyat",
+  "area": 130,
+  "dur": 3,
   "n": [
    "مشروع الشماليات",
    "El Shamaliyat Project"
@@ -1582,6 +1615,8 @@ const VERIFIED_PROJECTS = [
  },
  {
   "id": "company",
+  "area": 190,
+  "dur": 2.5,
   "n": [
    "مقر الشركة",
    "Company office"
@@ -1761,7 +1796,9 @@ const HD=(t,s,a='')=>`<div class="hd"><div><h2>${t}</h2>${s?`<p class="lead">${s
 /* ===== Reusable blocks ===== */
 const projCard=x=>`<a class="pc" href="#project-${esc(x.id)}">${projectPhoto(x.media[0])}<h3>${esc(L(x.n))}</h3><div class="meta">${projectMeta(x).map(v=>`<span>${esc(v)}</span>`).join('')}</div></a>`;
 const projectPhoto=(m,loading='lazy')=>`<div class="fig project-photo${m.height>m.width?' portrait':''}"><img src="${esc(m.src)}" alt="${esc(L(m.alt))}" width="${m.width}" height="${m.height}" loading="${loading}" decoding="async"></div>`;
-const projectMeta=x=>[L(x.loc),x.lvl?T('باقة ','')+L(CFG.levels[x.lvl].n)+T('',' package'):null,x.area?x.area+' m²':null,L(TY[x.t]),L(SV[x.sv])].filter(Boolean);
+const areaText=x=>x.area?(x.approx?T('حوالي ','About '):'')+x.area+T(' م²',' m²'):null;
+const durText=x=>{if(!x.dur)return null;const n=Math.floor(x.dur),half=x.dur>n;return T((n===2?'شهرين':n===1?'شهر':n+(n>10?' شهر':' شهور'))+(half?' ونص':''),x.dur+(x.dur===1?' month':' months'))};
+const projectMeta=x=>[L(x.loc),x.lvl?T('باقة ','')+L(CFG.levels[x.lvl].n)+T('',' package'):null,areaText(x),durText(x),L(TY[x.t]),L(SV[x.sv])].filter(Boolean);
 const SVCPAGE={'2d':'/services/2d-design/','3d':'/services/3d-design/'};
 const svcGrid=()=>`<div class="svc">${SVC.slice(0,6).map(s=>{const pg=SVCPAGE[s[0]];return `<a href="${pg||'#services'}" ${pg?'':'data-svc="'+s[0]+'"'}>${svcImg(s)}<div class="tx"><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></a>`}).join('')}</div>`;
 const BA=[['b1','a1',['ريسبشن الفيوم','Fayoum reception']],['b3','a3',['قعدة الريسبشن','Reception seating']],['b4','a4',['غرفة النوم','The bedroom']]];
@@ -1854,7 +1891,7 @@ R.about=()=>PH(T('من نحن','About us'),T('شركة مصرية للتصميم
 R.services=()=>PH(T('خدماتنا','Our services'),T('اختار الخدمة اللي محتاجها، أو خلينا نديرلك المشروع كله.','Pick the service you need, or let us run the whole project.'))+`<section><div class="w">${SVC.map((s,i)=>`<div class="g2" id="svc-${s[0]}" style="align-items:center;padding:32px 0;border-bottom:1px solid var(--line)">${svcImg(s)}<div><h2 style="font-size:30px">${L(s[1])}</h2><p class="lead">${L(s[2])}</p><div class="btns"><a class="b" href="#book" data-svcbook="${s[0]}">${T('اطلب الخدمة','Request this service')}</a><a class="b o" href="${s[0]==='kitchens'?'https://abdelrahmanbakrfurniture.github.io/collections/kitchens/':'#projects'}">${T('مشروعات مشابهة','Related projects')}</a>${SVCPAGE[s[0]]?`<a class="b o" href="${SVCPAGE[s[0]]}">${T('تفاصيل الخدمة','Service details')}</a>`:''}</div></div></div>`).join('')}</div></section>`;
 
 let F={lvl:'all',t:'all',sv:'all'};
-R.projects=()=>PH(T('مشروعاتنا','Our projects'),T('17 مشروع منفذ على الطبيعة، بالمنطقة ومستوى الباقة. صفّي حسب المستوى أو نوع الوحدة أو الخدمة.','17 executed projects with their area and package level. Filter by level, unit type or service.'))+`<section><div class="w"><div id="filt">${filters()}</div><div class="g3" id="plist">${plist()}</div></div></section>`;
+R.projects=()=>PH(T('مشروعاتنا','Our projects'),T('17 مشروع منفذ على الطبيعة، بالمساحة ومدة التنفيذ ومستوى الباقة. صفّي حسب المستوى أو نوع الوحدة أو الخدمة.','17 executed projects with their area and package level. Filter by level, unit type or service.'))+`<section><div class="w"><div id="filt">${filters()}</div><div class="g3" id="plist">${plist()}</div></div></section>`;
 function filters(){const g=(key,obj)=>`<div class="chips">${[['all',['الكل','All']],...Object.entries(obj)].map(([k,v])=>`<button class="chip" data-f="${key}" data-v="${k}" aria-pressed="${F[key]===k}">${L(v)}</button>`).join('')}</div>`;return g('lvl',Object.fromEntries(Object.entries(CFG.levels).map(([k,o])=>[k,o.n])))+g('t',{apt:TY.apt,villa:TY.villa,office:TY.office})+g('sv',{full:SV.full,finish:SV.finish})}
 function plist(){const l=PRJ.filter(x=>(F.t==='all'||x.t===F.t)&&(F.lvl==='all'||x.lvl===F.lvl)&&(F.sv==='all'||x.sv===F.sv));return l.length?l.map(projCard).join(''):`<p>${T('مفيش مشروعات بالفلتر ده. جرّب تشيل فلتر.','No projects match. Try removing a filter.')}</p>`}
 
@@ -1863,7 +1900,7 @@ function projectVideo(v){
  return `<section class="alt" aria-labelledby="project-video-title"><div class="w">${HD(`<span id="project-video-title">${title}</span>`,'')}<div class="project-video${v.height>v.width?' portrait':''}"><video controls playsinline preload="none" aria-label="${title}" src="${esc(v.src)}" width="${v.width}" height="${v.height}"${v.poster?` poster="${esc(v.poster)}"`:''}>${(v.captions||[]).map(c=>`<track kind="captions" src="${esc(c.src)}" srclang="${esc(c.lang)}" label="${esc(c.label)}">`).join('')}</video></div></div></section>`;
 }
 function verifiedProjectPage(x){
- const facts=[[T('المنطقة','Location'),L(x.loc)],[T('المساحة','Area'),x.area?x.area+' m²':null],[T('نوع الوحدة','Unit'),L(TY[x.t])],[T('مستوى الباقة','Package level'),x.lvl?L(CFG.levels[x.lvl].n)+T(' من ',' from ')+egp(CFG.levels[x.lvl].rate)+T(' للمتر',' per m²'):null],[T('الخدمة','Service'),L(SV[x.sv])],[T('مدة التنفيذ','Duration'),x.dur?x.dur+T(' شهور',' months'):null]].filter(([,value])=>value);
+ const facts=[[T('المنطقة','Location'),L(x.loc)],[T('المساحة','Area'),areaText(x)],[T('نوع الوحدة','Unit'),L(TY[x.t])],[T('مستوى الباقة','Package level'),x.lvl?L(CFG.levels[x.lvl].n)+T(' من ',' from ')+egp(CFG.levels[x.lvl].rate)+T(' للمتر',' per m²'):null],[T('الخدمة','Service'),L(SV[x.sv])],[T('مدة التنفيذ','Duration'),durText(x)]].filter(([,value])=>value);
  return PH(esc(L(x.n)),esc(L(x.loc)),` / <a href="#projects">${T('مشروعاتنا','Projects')}</a>`)+`<section><div class="w"><div class="project-cover">${projectPhoto(x.media[0],'eager')}</div>
  ${facts.length?`<div class="facts">${facts.map(([label,value])=>`<div><span>${label}</span><b>${esc(value)}</b></div>`).join('')}</div>`:''}
  <div class="g2" style="margin-top:40px"><div><h2>${T('تفاصيل المشروع','Project details')}</h2><p>${esc(L(x.desc))}</p></div><div class="card"><h3>${T('عايز تصميم أو تشطيب مشابه للمشروع ده؟','Want a design or finish like this one?')}</h3><p class="mut">${T('هنسجل المشروع ده في طلبك عشان فريق التصميم يبدأ منه.','We will attach this project to your request so the design team starts from it.')}</p><a class="b" href="#book" data-like="${esc(x.id)}">${T('عايز تصميم أو تشطيب مشابه للمشروع ده','I want something like this project')}</a></div></div></div></section>${x.ba?`<section><div class="w">${HD(T('نفس المكان بعد التشطيب وبعد الفرش','The same rooms, finished then furnished'),T('اسحب الخط يمين وشمال.','Drag the line left and right.'))}${beforeAfter()}</div></section>`:''}${x.video?projectVideo(x.video):''}${x.media.length>1?`<section><div class="w">${HD(T('صور المشروع','Project photos'),'')}<div class="project-gallery">${x.media.slice(1).map(m=>projectPhoto(m)).join('')}</div></div></section>`:''}<section class="alt"><div class="w">${HD(T('مشروعات تانية','More projects'),'',`<a class="b o" href="#projects">${T('كل المشروعات','All projects')}</a>`)}<div class="g3">${PRJ.filter(p=>p.id!==x.id).sort((a,b)=>(b.lvl===x.lvl)-(a.lvl===x.lvl)).slice(0,3).map(projCard).join('')}</div></div></section>`;
