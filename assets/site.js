@@ -5,6 +5,11 @@ try{const q=new URLSearchParams(location.search);if(q.get('src')==='yt'||q.has('
 /* لينك إعلان YouTube: ?src=yt&rep=neveen أو ?src=yt&rep=rehab، ومن غير rep = نيفين */
 const YT_REPS={neveen:'01133978382',rehab:'01111262632'};let REP='neveen';
 if(YT)try{const r=new URLSearchParams(location.search).get('rep');if(YT_REPS[r])sessionStorage.setItem('abd-rep',r);const v=sessionStorage.getItem('abd-rep');if(YT_REPS[v])REP=v}catch(e){const m=location.search.match(/[?&]rep=(neveen|rehab)/);if(m)REP=m[1]}
+/* قياس Google Ads: لزوار الإعلان بس. كل ضغطة واتساب = تحويل "WhatsApp Click" */
+if(YT){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=AW-18660484911';document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','AW-18660484911')}
+const waHit=()=>{if(YT)gtag('event','conversion',{send_to:'AW-18660484911/pyszCJPWy9odEK_OgcJF',value:1,currency:'EGP'})};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href*="wa.me/"]'))waHit()},true);
 const PHONES=YT?[YT_REPS[REP]]:['01018897939','01133978382'];const WA='20'+PHONES[0].slice(1),PHONE=PHONES[0];
 let AR=true;
 try{AR=localStorage.getItem('abd-lang')!=='en'}catch(e){}
@@ -2018,7 +2023,7 @@ function bookBody(){
  h+=`<p class="err" id="berr" hidden></p><div class="btns" style="margin-top:8px">${s?`<button type="button" class="b o" data-act="bback">${T('رجوع','Back')}</button>`:''}<button class="b">${s<3?T('التالي','Next'):T('ابعت الطلب على واتساب','Send it on WhatsApp')}</button></div></form>`;
  return h;
 }
-function done(id,msg,extra=''){window.open(wa(msg),'_blank','noopener');return `<div class="ok"><span>${T('رقم طلبك','Your request number')}</span><div class="rq">${id}</div><p><b>${T('فاضل خطوة واحدة: دوس إرسال في واتساب.','One step left: press send in WhatsApp.')}</b></p><p>${T('الرسالة مكتوبة وجاهزة. أول ما توصلنا، فريق المبيعات هيرد عليك لتأكيد التفاصيل والموعد. لو واتساب مفتحش، دوس الزرار.','The message is ready. Once it reaches us, our sales team replies to confirm the details and time. If WhatsApp did not open, use the button.')}</p><div class="btns"><a class="b" target="_blank" rel="noopener" href="${wa(msg)}">${T('افتح واتساب وابعت الطلب','Open WhatsApp and send')}</a>${extra}</div></div>`}
+function done(id,msg,extra=''){waHit();window.open(wa(msg),'_blank','noopener');return `<div class="ok"><span>${T('رقم طلبك','Your request number')}</span><div class="rq">${id}</div><p><b>${T('فاضل خطوة واحدة: دوس إرسال في واتساب.','One step left: press send in WhatsApp.')}</b></p><p>${T('الرسالة مكتوبة وجاهزة. أول ما توصلنا، فريق المبيعات هيرد عليك لتأكيد التفاصيل والموعد. لو واتساب مفتحش، دوس الزرار.','The message is ready. Once it reaches us, our sales team replies to confirm the details and time. If WhatsApp did not open, use the button.')}</p><div class="btns"><a class="b" target="_blank" rel="noopener" href="${wa(msg)}">${T('افتح واتساب وابعت الطلب','Open WhatsApp and send')}</a>${extra}</div></div>`}
 
 /* ===== Router: كل صفحة ليها عنوان ثابت (/projects/maadi/)، والروابط القديمة (#packages) لسه شغالة ===== */
 let ROUTE='home';
