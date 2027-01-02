@@ -2,7 +2,10 @@
 /* زائر إعلان YouTube (?src=yt أو gclid/gbraid/wbraid): رقم واحد بس، والمصدر مكتوب في رسالة واتساب */
 let YT=false;
 try{const q=new URLSearchParams(location.search);if(q.get('src')==='yt'||q.has('gclid')||q.has('gbraid')||q.has('wbraid'))sessionStorage.setItem('abd-src','yt');YT=sessionStorage.getItem('abd-src')==='yt'}catch(e){YT=/[?&](src=yt|gclid=|gbraid=|wbraid=)/.test(location.search)}
-const PHONES=YT?['01133978382']:['01018897939','01133978382'];const WA='20'+PHONES[0].slice(1),PHONE=PHONES[0];
+/* لينك إعلان YouTube: ?src=yt&rep=neveen أو ?src=yt&rep=rehab، ومن غير rep = نيفين */
+const YT_REPS={neveen:'01133978382',rehab:'01111262632'};let REP='neveen';
+if(YT)try{const r=new URLSearchParams(location.search).get('rep');if(YT_REPS[r])sessionStorage.setItem('abd-rep',r);const v=sessionStorage.getItem('abd-rep');if(YT_REPS[v])REP=v}catch(e){const m=location.search.match(/[?&]rep=(neveen|rehab)/);if(m)REP=m[1]}
+const PHONES=YT?[YT_REPS[REP]]:['01018897939','01133978382'];const WA='20'+PHONES[0].slice(1),PHONE=PHONES[0];
 let AR=true;
 try{AR=localStorage.getItem('abd-lang')!=='en'}catch(e){}
 const T=(a,e)=>AR?a:e, L=x=>Array.isArray(x)?x[AR?0:1]:x;
